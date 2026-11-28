@@ -232,7 +232,7 @@ const START = {
           ['Luftdruck und Wind.', 'Trend über 3 Stunden, 24 Stunden und 3 Tage, Wind mit Richtung – und ob er auf dein Ufer drückt.'],
           ['Tour mit Strecke.', 'Starte eine Tour, PikeD zeichnet deinen Weg am Ufer auf. Fänge landen automatisch an der richtigen Stelle.'],
         ] },
-        { id: 'wasser', wann: 'Das Wasser lesen', titel: 'Was macht das Wasser?', neu: true, bild: ['Pegel & Satellit', 'Wasserstand, Strömung, Trübung'], punkte: [
+        { id: 'wasser', foto: 'bilder/wasser.jpg', wann: 'Das Wasser lesen', titel: 'Was macht das Wasser?', neu: true, bild: ['Pegel & Satellit', 'Wasserstand, Strömung, Trübung'], punkte: [
           ['Pegel und Hochwasser.', 'Wasserstand, Abfluss und Trend an deinem Fluss, dazu die offizielle Hochwasser-Lage.'],
           ['Strömung.', 'Stärker oder schwächer als sonst – an großen Flüssen sogar geschätzt in Metern pro Sekunde.'],
           ['Wassertemperatur und Trübung.', 'Geschätzt für dein Gewässer, an vielen Flüssen gemessen, und am See vom Satelliten: klar, angetrübt oder trüb. Miss selbst nach, und PikeD lernt dazu.'],
@@ -242,7 +242,7 @@ const START = {
           ['Köderbox.', 'Deine Köder mit Foto, Farbe, Länge und Gewicht. Die Statistik zeigt, welche Farbe und Größe bei dir wirklich fängt.'],
           ['Köder-Lexikon.', '18 Köderarten von Gummifisch bis Jerkbait, erklärt mit Einsatz und Führung. Eigene Arten trägst du selbst ein.'],
         ] },
-        { id: 'fang', wann: 'Beim Fang', titel: 'Foto, Art, Köder – fertig.', bild: ['Fang eintragen', 'Foto, Art, Länge, Köder'], punkte: [
+        { id: 'fang', foto: 'bilder/fang.jpg', wann: 'Beim Fang', titel: 'Foto, Art, Köder – fertig.', bild: ['Fang eintragen', 'Foto, Art, Länge, Köder'], punkte: [
           ['Fang in Sekunden.', 'Art, Länge und Köder antippen. Zeit, Ort, Gewässer, Wetter und Wassertemperatur speichert PikeD von selbst.'],
           ['Fangfoto mit Selbstauslöser.', 'Countdown mit Piepton und Serienbild, danach suchst du dir das beste Foto aus.'],
           ['Schonzeit-Warnung.', 'Für alle 16 Bundesländer: PikeD warnt dich, wenn ein Fisch geschont ist oder unter dem Mindestmaß liegt.'],
@@ -354,7 +354,7 @@ const START = {
           ['Air pressure and wind.', 'Trend over 3 hours, 24 hours and 3 days, wind with direction – and whether it blows onto your bank.'],
           ['Trip with route.', 'Start a trip and PikeD records your way along the bank. Catches land in the right place automatically.'],
         ] },
-        { id: 'wasser', wann: 'Reading the water', titel: 'What is the water doing?', neu: true, bild: ['Gauges & satellite', 'level, current, clarity'], punkte: [
+        { id: 'wasser', foto: 'bilder/wasser.jpg', wann: 'Reading the water', titel: 'What is the water doing?', neu: true, bild: ['Gauges & satellite', 'level, current, clarity'], punkte: [
           ['River levels and floods.', 'Water level, discharge and trend on your river, plus the official flood situation.'],
           ['Current.', 'Stronger or weaker than usual – on big rivers even estimated in metres per second.'],
           ['Water temperature and clarity.', 'Estimated for your water, measured on many rivers, and on lakes from the satellite: clear, slightly murky or murky. Measure it yourself and PikeD learns.'],
@@ -364,7 +364,7 @@ const START = {
           ['Lure box.', 'Your lures with photo, colour, length and weight. The statistics show which colour and size really catches for you.'],
           ['Lure guide.', '18 lure types from soft bait to jerkbait, explained with use and retrieve. Add your own types yourself.'],
         ] },
-        { id: 'fang', wann: 'When you catch', titel: 'Photo, species, lure – done.', bild: ['Log a catch', 'photo, species, length, lure'], punkte: [
+        { id: 'fang', foto: 'bilder/fang.jpg', wann: 'When you catch', titel: 'Photo, species, lure – done.', bild: ['Log a catch', 'photo, species, length, lure'], punkte: [
           ['Catch in seconds.', 'Tap species, length and lure. PikeD saves time, place, water, weather and water temperature by itself.'],
           ['Catch photo with self-timer.', 'Countdown with beep and burst mode, then you pick the best photo.'],
           ['Closed-season warning.', 'For all 16 German states: PikeD warns you when a fish is protected or below the minimum size.'],
