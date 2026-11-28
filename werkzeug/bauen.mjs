@@ -34,6 +34,15 @@ const SPRACHE = {
     titelDatenschutz: 'Datenschutzerklärung',
     titelImpressum: 'Impressum',
     titelBedingungen: 'Nutzungsbedingungen',
+    warteliste: {
+      id: 'warteliste',
+      titel: 'Testangler und Warteliste (Gründerpreis)',
+      absaetze: [
+        'Über die Formulare auf dieser Webseite kannst du dich als Testangler oder für den Gründerpreis eintragen. Wir speichern deine E-Mail-Adresse, freiwillig deinen Vornamen, die Sprache, woher du kamst (z. B. „instagram“ aus dem Link), Zeitpunkt der Anmeldung, der Bestätigung und deiner Einwilligung. Nach der Bestätigung vergeben wir eine Gründer-Nummer und einen Gründer-Code (z. B. PIKE-7K2M9Q).',
+        'Die Daten liegen bei Supabase (Rechenzentrum in Irland, EU). Die Mails verschicken wir über unser Postfach app@piked.app bei IONOS SE (Montabaur) bzw. über Mailjet (Sinch, Paris, EU). Wir verwenden die Daten nur, um dir zur Testphase, zum Start von PikeD und zu deinem Gründerpreis zu schreiben, und um dich in der App als Gründer zu erkennen – über deine bestätigte Login-E-Mail oder den Gründer-Code. Dann speichern wir die Verbindung deines Kontos mit dem Eintrag.',
+        'Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die du mit dem Häkchen und dem Bestätigungslink gibst (Double-Opt-in). Du kannst sie jederzeit über den Abmelde-Link in jeder Mail oder an info@piked.app widerrufen – dann löschen wir den Eintrag. Unbestätigte Anmeldungen löschen wir nach 30 Tagen automatisch. Zum Schutz vor Missbrauch merkt sich der Server kurzzeitig (höchstens 1 Stunde, nur im Arbeitsspeicher), wie oft sich eine Internet-Adresse angemeldet hat.',
+      ],
+    },
     dieseWebseite: {
       titel: 'Diese Webseite',
       absaetze: [
@@ -52,6 +61,15 @@ const SPRACHE = {
     titelDatenschutz: 'Privacy policy',
     titelImpressum: 'Imprint',
     titelBedingungen: 'Terms of use',
+    warteliste: {
+      id: 'warteliste',
+      titel: 'Test anglers and waiting list (founder price)',
+      absaetze: [
+        'With the forms on this website you can sign up as a test angler or for the founder price. We store your email address, optionally your first name, the language, where you came from (e.g. “instagram” from the link), and the time of sign-up, confirmation and consent. After confirmation we assign a founder number and a founder code (e.g. PIKE-7K2M9Q).',
+        'The data is stored at Supabase (data centre in Ireland, EU). We send emails via our mailbox app@piked.app at IONOS SE (Montabaur, Germany) or via Mailjet (Sinch, Paris, EU). We only use the data to write to you about the test phase, the launch of PikeD and your founder price, and to recognise you as a founder in the app – via your confirmed login email or the founder code. We then store the link between your account and the entry.',
+        'The legal basis is your consent (Art. 6(1)(a) GDPR), which you give with the tick box and the confirmation link (double opt-in). You can withdraw it at any time via the unsubscribe link in every email or at info@piked.app – we then delete the entry. We delete unconfirmed sign-ups automatically after 30 days. To prevent abuse the server briefly remembers (at most 1 hour, in memory only) how often an internet address has signed up.',
+      ],
+    },
     dieseWebseite: {
       titel: 'This website',
       absaetze: [
@@ -75,27 +93,70 @@ function rahmen(s, titel, beschreibung, inhalt, startseite = false) {
   <link rel="icon" href="${w}logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="${w}apple-touch-icon.png">
   <link rel="stylesheet" href="${w}stil.css">
-</head>
+${startseite ? kopfStart(s, titel, beschreibung) : ''}</head>
 <body>
   <header class="leiste">
     <div class="breite">
       <a class="marke" href="${s.seiten.start}"><img src="${w}logo.svg" alt="" width="36" height="36"><span>Pike<span class="d">D</span></span></a>
       <nav>
-        <a href="${s.seiten.start}#kontakt">${s.nav.kontakt}</a>
+${
+  startseite
+    ? `        <a href="#tour">${START[s.lang].nav.funktionen}</a>
+        <a href="#crews">${START[s.lang].nav.crews}</a>
+        <a href="${s.lang === 'de' ? 'preise.html' : 'prices.html'}">${START[s.lang].nav.preise}</a>
+        <a href="#fragen">${START[s.lang].nav.fragen}</a>
+        <button class="mond" type="button" data-rotlicht aria-pressed="false" title="${START[s.lang].nav.rotlichtTitel}"><span class="punkt" aria-hidden="true"></span>${START[s.lang].nav.rotlicht}</button>
+        <a href="${s.andere}" lang="${s === SPRACHE.de ? 'en' : 'de'}" hreflang="${s === SPRACHE.de ? 'en' : 'de'}">${s.andereName}</a>
+        <a class="knopf klein" href="#mitmachen">${START[s.lang].nav.mitmachen}</a>`
+    : `        <a href="${s.seiten.start}#kontakt">${s.nav.kontakt}</a>
         <a href="${s.seiten.datenschutz}">${s.nav.datenschutz}</a>
-        <a href="${s.andere}${startseite ? '' : s === SPRACHE.de ? SPRACHE.en.seiten[seiteVon(s, titel)] : SPRACHE.de.seiten[seiteVon(s, titel)]}" lang="${s === SPRACHE.de ? 'en' : 'de'}">${s.andereName}</a>
+        <a href="${s.andere}${s === SPRACHE.de ? SPRACHE.en.seiten[seiteVon(s, titel)] : SPRACHE.de.seiten[seiteVon(s, titel)]}" lang="${s === SPRACHE.de ? 'en' : 'de'}">${s.andereName}</a>`
+}
       </nav>
     </div>
   </header>
 ${inhalt}
   <footer>
     <div class="breite">
-      <span>${s.fuss} <a href="https://www.openstreetmap.org/copyright">${s.osm}</a></span>
+      <span>${s.fuss} <a href="https://www.openstreetmap.org/copyright">${s.osm}</a>${startseite ? ` · ${esc(START[s.lang].geoapify).replace('Geoapify', '<a href="https://www.geoapify.com/">Geoapify</a>')}` : ''}</span>
       <span><a href="${s.seiten.impressum}">${s.nav.impressum}</a> · <a href="${s.seiten.datenschutz}">${s.nav.datenschutz}</a> · <a href="${s.seiten.bedingungen}">${s.nav.bedingungen}</a></span>
     </div>
   </footer>
 </body>
 </html>
+`;
+}
+
+// Startseite: Sprach-Verweise, Vorschau beim Teilen (WhatsApp, Facebook …) und Angaben für Suchmaschinen
+function kopfStart(s, titel, beschreibung) {
+  const url = s.lang === 'de' ? 'https://piked.app/' : 'https://piked.app/en/';
+  const daten = {
+    '@context': 'https://schema.org',
+    '@type': 'MobileApplication',
+    name: 'PikeD',
+    url,
+    description: beschreibung,
+    applicationCategory: 'SportsApplication',
+    operatingSystem: 'iOS',
+    inLanguage: ['de', 'en', 'fr', 'it', 'pl', 'cs', 'sk', 'sl', 'hu', 'hr'],
+    image: 'https://piked.app/logo-512.png',
+    publisher: { '@type': 'Organization', name: 'workping GbR', email: MAIL },
+  };
+  return `  <link rel="canonical" href="${url}">
+  <link rel="alternate" hreflang="de" href="https://piked.app/">
+  <link rel="alternate" hreflang="en" href="https://piked.app/en/">
+  <link rel="alternate" hreflang="x-default" href="https://piked.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PikeD">
+  <meta property="og:locale" content="${s.lang === 'de' ? 'de_DE' : 'en_GB'}">
+  <meta property="og:url" content="${url}">
+  <meta property="og:title" content="${esc(titel)}">
+  <meta property="og:description" content="${esc(beschreibung)}">
+  <meta property="og:image" content="https://piked.app/logo-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">${JSON.stringify(daten)}</script>
 `;
 }
 
@@ -105,7 +166,7 @@ const seiteVon = () => aktuelleSeite;
 
 function textSeite(s, titel, abschnitte, stand) {
   const teile = abschnitte
-    .map((a) => `    <h2>${esc(a.titel)}</h2>\n${a.absaetze.map((p) => `    <p>${mitLinks(p)}</p>`).join('\n')}`)
+    .map((a) => `    <h2${a.id ? ` id="${a.id}"` : ''}>${esc(a.titel)}</h2>\n${a.absaetze.map((p) => `    <p>${mitLinks(p)}</p>`).join('\n')}`)
     .join('\n\n');
   return `  <main class="text">
     <p class="zurueck"><a href="${s.seiten.start}">${s.zurueck}</a></p>
@@ -122,42 +183,377 @@ function schreiben(datei, html) {
 }
 
 // ---------- Startseite ----------
+// Aufbau wie carpd.de (Start, Spots geheim, Funktionen in der Reihenfolge einer Tour, Rotlicht, Crews, Fragen,
+// Wer steckt dahinter), Inhalte für Raubfischangler. Bildschirmfotos folgen – bis dahin Platzhalter-Karten.
+// Texte mit **fett** werden zu <b>.
 const START = {
   de: {
-    titel: 'PikeD – die App für Raubfischangler',
-    beschreibung: 'PikeD: Beißindex für Hecht, Zander und Barsch, Wetter und Luftdruck am Wasser, Fangbuch mit Köderbox und Touren mit Strecke. Deine Spots bleiben auf deinem Handy.',
+    titel: 'PikeD – die App für Raubfischangler: Beißindex, Fangbuch, Köderbox',
+    beschreibung: 'PikeD ist die App für Raubfischangler: Beißindex für Hecht, Zander und Barsch, Pegel und Strömung, Köder-Tipp, Fangbuch mit Köderbox und Touren mit Strecke. Deine Spots bleiben auf deinem Handy.',
+    nav: { funktionen: 'Funktionen', crews: 'Crews', fragen: 'Fragen', rotlicht: 'Rotlicht', rotlichtTitel: 'Rotlicht-Modus', mitmachen: 'Testangler werden', preise: 'Preise' },
     schild: 'Bald im App Store · Testphase läuft',
     h1: 'Die App für <span>Raubfischangler</span>.',
-    text: 'Beißindex für Hecht, Zander und Barsch, Wetter und Luftdruck am Wasser – und dein Fangbuch mit Köderbox, in Sekunden eingetragen. Deine Spots bleiben auf deinem Handy.',
-    kacheln: [
-      ['Beißindex je Fischart', 'Wassertemperatur, Tageszeit, Licht, Wind und Luftdruck – für Hecht, Zander, Barsch und mehr. Er lernt aus deinen eigenen Touren dazu.'],
-      ['Touren mit Strecke', 'Starte eine Tour, PikeD zeichnet deinen Weg am Ufer auf. Fänge landen automatisch an der richtigen Stelle.'],
-      ['Fangbuch & Köderbox', 'Foto, Art, Köder – fertig. Wetter, Gewässer und Wassertemperatur speichert PikeD von selbst. Und du siehst, was gerade fängt.'],
-      ['Gewässerkarte', 'Seen, Flüsse und Kanäle aus OpenStreetMap, offline für 11 Länder. Mit eigenen Spots, Gewässerfotos und Navigation.'],
-      ['Schonzeiten & Mindestmaße', 'Für alle 16 Bundesländer. PikeD warnt dich beim Eintragen, wenn ein Fisch geschont ist oder zu klein.'],
-      ['Gemacht fürs Wasser', 'Große Knöpfe, Rotlicht-Modus für die Nacht, 10 Sprachen. Keine Werbung, kein Tracking.'],
-    ],
+    slogan: ['Dein Revier.', 'Deine Köder.', 'Dein nächster Drill.'],
+    text: 'Hecht, Zander, Barsch und Wels: PikeD sagt dir, wann es sich lohnt, welcher Köder passt und was das Wasser gerade macht. Fänge trägst du in Sekunden ein, deine Spots bleiben auf deinem Handy.',
+    knoepfe: [['#tour', 'Funktionen ansehen'], ['#kontakt', 'Kontakt']],
+    eckdaten: [['13', 'Länder mit Gewässern, offline'], ['10', 'Sprachen'], ['16', 'Bundesländer mit Schonzeiten']],
+
+    geheim: {
+      titel: 'Deine Spots bleiben geheim.',
+      text: 'Ein guter Hechtspot ist Gold wert. Darum ist PikeD so gebaut, dass er bei dir bleibt.',
+      bleibt: { titel: 'Bleibt auf deinem Handy', punkte: [
+        ['Fänge mit der genauen Stelle', 'Bei jedem Fang entscheidest du, ob und mit wem du ihn teilst. Standard ist immer: privat.'],
+        ['Spots, Touren und Strecken', 'Kanten, Krautfelder, Tiefe und Notizen – und der Weg, den du am Ufer gegangen bist.'],
+        ['Köderbox und Notizen', 'Ohne Konto geht nichts davon an einen Server. Mit Cloud-Sicherung sieht es nur du.'],
+      ] },
+      nie: { titel: 'Geht nie an andere', punkte: [
+        ['Die Stelle deines Spots', 'Auch nicht in der Crew und nicht in der anonymen Statistik. Dort steht höchstens der Name des Gewässers.'],
+        ['Standort in geteilten Fotos', 'Fotos für deine Crew haben keine GPS-Daten, und Ufer, Brücken und Häuser im Hintergrund machst du mit dem Finger unscharf.'],
+        ['Dein Köder', 'Welcher Köder gefangen hat, behältst du für dich – auch wenn du den Fang in der Crew zeigst.'],
+      ] },
+      versprechen: [
+        ['Teilen mit Zeitversatz', 'Fänge erst nach Tour-Ende oder 3, 7 oder 14 Tage später zeigen, wenn du längst woanders stehst.'],
+        ['Keine Werbung, kein Tracking', 'Keine Werbe-Netzwerke, kein Verkauf von Daten. Auch nicht auf dieser Webseite.'],
+        ['Server in der EU', 'Nur wenn du freiwillig ein Konto nutzt, liegen Daten bei uns – in Irland. Konto löschen löscht alles, sofort.'],
+      ],
+    },
+
+    tour: {
+      titel: 'Alles für deine Tour.',
+      text: 'Nur fürs Raubfischangeln, ohne Ballast. In der Reihenfolge, in der du es brauchst: vom Planen bis zum Rückblick.',
+      phasen: [
+        { id: 'vorher', wann: 'Vorher', titel: 'Planen, wohin es geht.', bild: ['Gewässer-Karte', 'Seen, Flüsse und Kanäle'], punkte: [
+          ['Gewässer-Karte.', 'Seen, Flüsse und Kanäle in 13 Ländern auf der Satellitenkarte, auch ohne Netz. Eigene Spots, Fotos und Navigation dazu.'],
+          ['Planer mit Wetter.', 'Angeltage planen, mit Beißindex, Luftdruck und Wind für den Tag – und einer Erinnerung am Abend vorher.'],
+          ['Packliste und Scheine.', 'Zum Abhaken, mit eigenen Vorlagen fürs Ufer oder Boot, und eine Erinnerung, bevor dein Angelschein abläuft.'],
+        ] },
+        { id: 'am-wasser', wann: 'Am Wasser', titel: 'Wann lohnt es sich?', bild: ['Heute', 'Wetter, Luftdruck, Beißindex'], punkte: [
+          ['Beißindex je Fischart.', 'Für Hecht, Zander, Barsch, Wels und mehr – aus Wassertemperatur, Tageszeit, Licht, Wind und Luftdruck. Mit der besten Zeit der nächsten 24 Stunden.'],
+          ['Luftdruck und Wind.', 'Trend über 3 Stunden, 24 Stunden und 3 Tage, Wind mit Richtung – und ob er auf dein Ufer drückt.'],
+          ['Tour mit Strecke.', 'Starte eine Tour, PikeD zeichnet deinen Weg am Ufer auf. Fänge landen automatisch an der richtigen Stelle.'],
+        ] },
+        { id: 'wasser', wann: 'Das Wasser lesen', titel: 'Was macht das Wasser?', neu: true, bild: ['Pegel & Satellit', 'Wasserstand, Strömung, Trübung'], punkte: [
+          ['Pegel und Hochwasser.', 'Wasserstand, Abfluss und Trend an deinem Fluss, dazu die offizielle Hochwasser-Lage.'],
+          ['Strömung.', 'Stärker oder schwächer als sonst – an großen Flüssen sogar geschätzt in Metern pro Sekunde.'],
+          ['Wassertemperatur und Trübung.', 'Geschätzt für dein Gewässer, an vielen Flüssen gemessen, und am See vom Satelliten: klar, angetrübt oder trüb. Miss selbst nach, und PikeD lernt dazu.'],
+        ] },
+        { id: 'koeder', wann: 'Köder', titel: 'Welcher Köder passt?', neu: true, bild: ['Köder-Tipp', 'aus Wasser, Licht und deiner Box'], punkte: [
+          ['Köder-Tipp.', 'Aus Wassertemperatur, Trübung, Licht und Strömung schlägt PikeD Köderart, Farbe und Größe vor – und sucht passende aus deiner Box.'],
+          ['Köderbox.', 'Deine Köder mit Foto, Farbe, Länge und Gewicht. Die Statistik zeigt, welche Farbe und Größe bei dir wirklich fängt.'],
+          ['Köder-Lexikon.', '18 Köderarten von Gummifisch bis Jerkbait, erklärt mit Einsatz und Führung. Eigene Arten trägst du selbst ein.'],
+        ] },
+        { id: 'fang', wann: 'Beim Fang', titel: 'Foto, Art, Köder – fertig.', bild: ['Fang eintragen', 'Foto, Art, Länge, Köder'], punkte: [
+          ['Fang in Sekunden.', 'Art, Länge und Köder antippen. Zeit, Ort, Gewässer, Wetter und Wassertemperatur speichert PikeD von selbst.'],
+          ['Fangfoto mit Selbstauslöser.', 'Countdown mit Piepton und Serienbild, danach suchst du dir das beste Foto aus.'],
+          ['Schonzeit-Warnung.', 'Für alle 16 Bundesländer: PikeD warnt dich, wenn ein Fisch geschont ist oder unter dem Mindestmaß liegt.'],
+        ] },
+        { id: 'danach', wann: 'Danach', titel: 'Sehen, was wirklich fängt.', bild: ['Fangbuch', 'Statistik und Jahresrückblick'], punkte: [
+          ['Fangbuch und Statistik.', 'Fänge nach Art, Köder, Uhrzeit, Luftdruck, Wassertemperatur und Gewässer – und „Was fängt gerade?“.'],
+          ['Der Beißindex lernt.', 'Aus deinen eigenen Touren lernt PikeD, welches Wetter bei dir wirklich zählt.'],
+          ['Jahresrückblick.', 'Dein Raubfischjahr als Bild zum Teilen – ohne Orte.'],
+        ] },
+      ],
+    },
+
+    nacht: {
+      titel: 'Gemacht fürs Wasser.',
+      text: 'Rotlicht-Modus: die ganze App in Rot auf Schwarz, damit du in der Dämmerung und nachts nicht geblendet wirst. Auf Wunsch schaltet PikeD bei Sonnenuntergang von selbst um.',
+      probier: 'Probier es hier auf der Seite aus',
+      an: 'Rotlicht ist an. Noch mal tippen zum Ausschalten.',
+      punkte: [
+        ['Große Knöpfe', 'Für nasse Hände, Handschuhe und wenig Tippen.'],
+        ['Ohne Netz', 'Fänge, Touren, Spots und Karte gehen offline. Fehlendes Wetter holt PikeD später nach.'],
+        ['Warnungen', 'Bei Gewitter, Sturm und Wetterumschwung meldet sich die App.'],
+      ],
+    },
+
+    crews: {
+      titel: 'Crews: nur deine Kumpels.',
+      text: 'Geschlossene Gruppen mit bis zu 20 Anglern. Was darin geteilt wird, sieht niemand sonst. Nichts ist öffentlich.',
+      punkte: [
+        ['Fänge teilen, Tight Lines geben', 'Foto, Art, Länge, Gewicht und Gewässer – nie dein Spot und nie dein Köder.'],
+        ['Wer ist wann am Wasser?', 'Angeltage in der Crew zeigen und zusammen losziehen.'],
+        ['Einladen nur per Code', 'Chef und Admins laden ein. Melden und Blockieren geht jederzeit.'],
+      ],
+    },
+
+    fragen: {
+      titel: 'Gute Fragen.',
+      liste: [
+        ['Sind meine Spots geschützt?', 'Ja. Spots und genaue Standorte verlassen dein Handy nie – außer in deiner privaten Cloud-Sicherung, an die nur du kommst. Crews und die freiwillige anonyme Statistik sehen höchstens den Namen des Gewässers.'],
+        ['Wo liegen meine Daten?', 'Alles, was du einträgst, liegt auf deinem Handy. Nur wenn du ein Konto nutzt (Crews, Cloud-Sicherung) oder die anonyme Statistik einschaltest, kommt etwas auf unseren Server: Supabase in einem Rechenzentrum in Irland (EU).'],
+        ['Was kostet PikeD?', 'PikeD ist kostenlos – Fänge, Touren, Karte, Wetter und Schonzeiten ohne Abo. PikeD Pro kostet 49,99 € im Jahr oder 5,99 € im Monat, jeweils mit 1 Monat gratis. Testangler bekommen PikeD Pro ab dem Start ein Jahr kostenlos, Gründer von der Warteliste den Gründerpreis von 39,99 € im Jahr. Während der Testphase ist alles frei.'],
+        ['Funktioniert PikeD ohne Netz?', 'Ja. Fänge, Fotos, Touren, Fangbuch, Spots und Scheine gehen ohne Netz, und die Gewässer von 13 Ländern sind in der App. Fehlendes Wetter lädt PikeD nach, sobald du wieder Netz hast.'],
+        ['Wie lösche ich mein Konto?', 'In der App unter Mehr → Konto → „Konto löschen“. Dein Konto und alles, was daran hängt, wird sofort vom Server gelöscht – auch Cloud-Sicherungen und in Crews Geteiltes. Auf deinem Handy bleibt alles erhalten.'],
+      ],
+    },
+
+    mitmachen: {
+      titel: 'Mach mit – vor dem Start.',
+      text: 'PikeD startet am 01.05.2027 im App Store. Hilf uns vorher als Testangler – oder sichere dir den Gründerpreis.',
+      test: { titel: 'Testangler werden', punkte: ['PikeD jetzt testen (iPhone, über TestFlight)', '1 Jahr PikeD Pro gratis ab dem Start', 'Danach der Gründerpreis – und dein Gründer-Abzeichen'], knopf: 'Testangler werden', haken: 'Ich möchte als Testangler mitmachen und Mails zur Testphase und zu meinem Gründerpreis bekommen (Abmelden jederzeit). Mehr in der <a href="datenschutz.html#warteliste">Datenschutzerklärung</a>.' },
+      gruender: { titel: 'Gründerpreis sichern', punkte: ['PikeD Pro für 39,99 € statt 49,99 € im Jahr', 'Solange dein Abo läuft – mit 1 Monat gratis', 'Gründer-Abzeichen in der App'], knopf: 'Gründerpreis sichern', haken: 'Ich möchte Infos zu PikeD und zu meinem Gründerpreis per Mail bekommen (Abmelden jederzeit). Mehr in der <a href="datenschutz.html#warteliste">Datenschutzerklärung</a>.' },
+      email: 'Deine E-Mail-Adresse', vorname: 'Vorname (freiwillig)', klein: 'Du bekommst eine Mail zur Bestätigung. Nur bestätigte Adressen zählen.', bedingungen: 'Bedingungen zum Gründerpreis', preise: 'Kostenlos & Pro im Vergleich',
+    },
+
+    wir: {
+      titel: 'Wer steckt dahinter?',
+      text: 'Wir sind Davide und Kresimir aus Fellbach. Mit CarpD bauen wir schon die App fürs Karpfenangeln – PikeD ist ihre Schwester für alle, die mit Kunstköder und Spinnrute unterwegs sind. Eure Rückmeldungen aus der Testphase fließen direkt in die App ein.',
+      gruss: 'Tight Lines!',
+    },
+
     kontaktTitel: 'Kontakt & Hilfe',
     kontaktText: `Fragen, Fehler oder Ideen? Schreib uns an <a href="mailto:${MAIL}">${MAIL}</a> – oder direkt in der App unter Mehr → Feedback.`,
+    platzhalter: 'Bildschirmfoto folgt',
+    neu: 'NEU',
+    geoapify: 'Ortssuche: Powered by Geoapify',
   },
   en: {
-    titel: 'PikeD – the app for predator anglers',
-    beschreibung: 'PikeD: bite index for pike, zander and perch, weather and air pressure at the water, catch log with lure box and trips with route. Your spots stay on your phone.',
+    titel: 'PikeD – the app for predator anglers: bite index, catch log, lure box',
+    beschreibung: 'PikeD is the app for predator anglers: bite index for pike, zander and perch, river levels and current, lure tips, catch log with lure box and trips with route. Your spots stay on your phone.',
+    nav: { funktionen: 'Features', crews: 'Crews', fragen: 'FAQ', rotlicht: 'Red light', rotlichtTitel: 'Red-light mode', mitmachen: 'Become a tester', preise: 'Pricing' },
     schild: 'Coming soon to the App Store · test phase running',
     h1: 'The app for <span>predator anglers</span>.',
-    text: 'Bite index for pike, zander and perch, weather and air pressure at the water – and your catch log with lure box, logged in seconds. Your spots stay on your phone.',
-    kacheln: [
-      ['Bite index per species', 'Water temperature, time of day, light, wind and air pressure – for pike, zander, perch and more. It learns from your own trips.'],
-      ['Trips with route', 'Start a trip and PikeD records your way along the bank. Catches land in the right place automatically.'],
-      ['Catch log & lure box', 'Photo, species, lure – done. PikeD saves weather, water and water temperature by itself. And you see what is catching right now.'],
-      ['Water map', 'Lakes, rivers and canals from OpenStreetMap, offline for 11 countries. With your own spots, water photos and navigation.'],
-      ['Closed seasons & sizes', 'For all 16 German states. PikeD warns you when logging a catch that is protected or too small.'],
-      ['Made for the water', 'Big buttons, red-light mode for the night, 10 languages. No ads, no tracking.'],
-    ],
+    slogan: ['Your water.', 'Your lures.', 'Your next fish.'],
+    text: 'Pike, zander, perch and catfish: PikeD tells you when it is worth going, which lure fits and what the water is doing right now. You log catches in seconds, and your spots stay on your phone.',
+    knoepfe: [['#tour', 'See the features'], ['#kontakt', 'Contact']],
+    eckdaten: [['13', 'countries with waters, offline'], ['10', 'languages'], ['16', 'German states with closed seasons']],
+
+    geheim: {
+      titel: 'Your spots stay secret.',
+      text: 'A good pike spot is worth gold. That is why PikeD is built so it stays with you.',
+      bleibt: { titel: 'Stays on your phone', punkte: [
+        ['Catches with the exact place', 'For every catch you decide whether and with whom to share it. The default is always: private.'],
+        ['Spots, trips and routes', 'Drop-offs, weed beds, depth and notes – and the way you walked along the bank.'],
+        ['Lure box and notes', 'Without an account none of it goes to a server. With cloud backup only you can see it.'],
+      ] },
+      nie: { titel: 'Never goes to others', punkte: [
+        ['The place of your spot', 'Not in your crew and not in the anonymous statistics either. At most the name of the water is shown there.'],
+        ['Location in shared photos', 'Photos for your crew carry no GPS data, and you blur banks, bridges and houses in the background with your finger.'],
+        ['Your lure', 'Which lure caught the fish stays with you – even when you show the catch in your crew.'],
+      ] },
+      versprechen: [
+        ['Share with a delay', 'Show catches only after the trip or 3, 7 or 14 days later, when you are long gone.'],
+        ['No ads, no tracking', 'No ad networks, no selling of data. Not on this website either.'],
+        ['Servers in the EU', 'Only if you choose to use an account is data stored with us – in Ireland. Deleting your account deletes everything, immediately.'],
+      ],
+    },
+
+    tour: {
+      titel: 'Everything for your trip.',
+      text: 'Only for predator fishing, no clutter. In the order you need it: from planning to looking back.',
+      phasen: [
+        { id: 'vorher', wann: 'Before', titel: 'Plan where to go.', bild: ['Water map', 'lakes, rivers and canals'], punkte: [
+          ['Water map.', 'Lakes, rivers and canals in 13 countries on the satellite map, even offline. With your own spots, photos and navigation.'],
+          ['Planner with weather.', 'Plan fishing days with bite index, air pressure and wind for the day – and a reminder the evening before.'],
+          ['Packing list and permits.', 'Tick it off, with your own templates for bank or boat, and a reminder before your fishing permit expires.'],
+        ] },
+        { id: 'am-wasser', wann: 'At the water', titel: 'Is it worth going?', bild: ['Today', 'weather, pressure, bite index'], punkte: [
+          ['Bite index per species.', 'For pike, zander, perch, catfish and more – from water temperature, time of day, light, wind and air pressure. With the best time of the next 24 hours.'],
+          ['Air pressure and wind.', 'Trend over 3 hours, 24 hours and 3 days, wind with direction – and whether it blows onto your bank.'],
+          ['Trip with route.', 'Start a trip and PikeD records your way along the bank. Catches land in the right place automatically.'],
+        ] },
+        { id: 'wasser', wann: 'Reading the water', titel: 'What is the water doing?', neu: true, bild: ['Gauges & satellite', 'level, current, clarity'], punkte: [
+          ['River levels and floods.', 'Water level, discharge and trend on your river, plus the official flood situation.'],
+          ['Current.', 'Stronger or weaker than usual – on big rivers even estimated in metres per second.'],
+          ['Water temperature and clarity.', 'Estimated for your water, measured on many rivers, and on lakes from the satellite: clear, slightly murky or murky. Measure it yourself and PikeD learns.'],
+        ] },
+        { id: 'koeder', wann: 'Lures', titel: 'Which lure fits?', neu: true, bild: ['Lure tip', 'from water, light and your box'], punkte: [
+          ['Lure tip.', 'From water temperature, clarity, light and current PikeD suggests lure type, colour and size – and picks matching ones from your box.'],
+          ['Lure box.', 'Your lures with photo, colour, length and weight. The statistics show which colour and size really catches for you.'],
+          ['Lure guide.', '18 lure types from soft bait to jerkbait, explained with use and retrieve. Add your own types yourself.'],
+        ] },
+        { id: 'fang', wann: 'When you catch', titel: 'Photo, species, lure – done.', bild: ['Log a catch', 'photo, species, length, lure'], punkte: [
+          ['Catch in seconds.', 'Tap species, length and lure. PikeD saves time, place, water, weather and water temperature by itself.'],
+          ['Catch photo with self-timer.', 'Countdown with beep and burst mode, then you pick the best photo.'],
+          ['Closed-season warning.', 'For all 16 German states: PikeD warns you when a fish is protected or below the minimum size.'],
+        ] },
+        { id: 'danach', wann: 'Afterwards', titel: 'See what really catches.', bild: ['Catch log', 'statistics and year in review'], punkte: [
+          ['Catch log and statistics.', 'Catches by species, lure, time, air pressure, water temperature and water – and “What is catching now?”.'],
+          ['The bite index learns.', 'From your own trips PikeD learns which weather really matters for you.'],
+          ['Year in review.', 'Your predator year as a picture to share – without places.'],
+        ] },
+      ],
+    },
+
+    nacht: {
+      titel: 'Made for the water.',
+      text: 'Red-light mode: the whole app in red on black, so you are not dazzled at dusk and at night. If you like, PikeD switches automatically at sunset.',
+      probier: 'Try it here on this page',
+      an: 'Red light is on. Tap again to switch it off.',
+      punkte: [
+        ['Big buttons', 'For wet hands, gloves and little tapping.'],
+        ['Offline', 'Catches, trips, spots and map work without signal. PikeD fetches missing weather later.'],
+        ['Warnings', 'The app alerts you to thunderstorms, gales and weather changes.'],
+      ],
+    },
+
+    crews: {
+      titel: 'Crews: just your mates.',
+      text: 'Closed groups of up to 20 anglers. What is shared there, nobody else sees. Nothing is public.',
+      punkte: [
+        ['Share catches, give Tight Lines', 'Photo, species, length, weight and water – never your spot and never your lure.'],
+        ['Who is at the water when?', 'Show fishing days in your crew and head out together.'],
+        ['Invite by code only', 'The chief and admins invite. Reporting and blocking work at any time.'],
+      ],
+    },
+
+    fragen: {
+      titel: 'Good questions.',
+      liste: [
+        ['Are my spots protected?', 'Yes. Spots and exact locations never leave your phone – except in your private cloud backup, which only you can access. Crews and the optional anonymous statistics see at most the name of the water.'],
+        ['Where is my data stored?', 'Everything you enter is stored on your phone. Only if you use an account (crews, cloud backup) or turn on the anonymous statistics does anything reach our server: Supabase in a data centre in Ireland (EU).'],
+        ['What does PikeD cost?', 'PikeD is free – catches, trips, map, weather and closed seasons without a subscription. PikeD Pro costs €49.99 a year or €5.99 a month, each with 1 month free. Test anglers get PikeD Pro free for one year from the launch, founders from the waiting list the founder price of €39.99 a year. During the test phase everything is free.'],
+        ['Does PikeD work offline?', 'Yes. Catches, photos, trips, catch log, spots and permits work without signal, and the waters of 13 countries are inside the app. PikeD fetches missing weather as soon as you are back online.'],
+        ['How do I delete my account?', 'In the app under More → Account → “Delete account”. Your account and everything linked to it is deleted from the server immediately – including cloud backups and anything shared in crews. Everything on your phone stays.'],
+      ],
+    },
+
+    mitmachen: {
+      titel: 'Join in – before the launch.',
+      text: 'PikeD launches on 1 May 2027 in the App Store. Help us beforehand as a test angler – or secure the founder price.',
+      test: { titel: 'Become a test angler', punkte: ['Test PikeD now (iPhone, via TestFlight)', '1 year of PikeD Pro free from the launch', 'Then the founder price – and your founder badge'], knopf: 'Become a test angler', haken: 'I would like to take part as a test angler and receive emails about the test phase and my founder price (unsubscribe at any time). More in the <a href="privacy.html#warteliste">privacy policy</a>.' },
+      gruender: { titel: 'Secure the founder price', punkte: ['PikeD Pro for €39.99 instead of €49.99 a year', 'As long as your subscription runs – with 1 month free', 'Founder badge in the app'], knopf: 'Secure founder price', haken: 'I would like to receive information about PikeD and my founder price by email (unsubscribe at any time). More in the <a href="privacy.html#warteliste">privacy policy</a>.' },
+      email: 'Your email address', vorname: 'First name (optional)', klein: 'You will receive an email to confirm. Only confirmed addresses count.', bedingungen: 'Founder price terms', preise: 'Free & Pro compared',
+    },
+
+    wir: {
+      titel: 'Who is behind it?',
+      text: 'We are Davide and Kresimir from Fellbach, Germany. With CarpD we are already building the app for carp fishing – PikeD is its sister for everyone who fishes with lures and a spinning rod. Your feedback from the test phase goes straight into the app.',
+      gruss: 'Tight Lines!',
+    },
+
     kontaktTitel: 'Contact & help',
     kontaktText: `Questions, bugs or ideas? Write to <a href="mailto:${MAIL}">${MAIL}</a> – or right in the app under More → Feedback.`,
+    platzhalter: 'Screenshot coming soon',
+    neu: 'NEW',
+    geoapify: 'Place search: Powered by Geoapify',
   },
 };
+
+const fett = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const liste = (punkte) => `<ul>\n${punkte.map(([b, t]) => `              <li><b>${esc(b)}</b><span>${esc(t)}</span></li>`).join('\n')}\n            </ul>`;
+
+function startInhalt(s, st) {
+  const w = s.wurzel;
+  const phasen = st.tour.phasen
+    .map(
+      (p) => `          <div class="phase" id="${p.id}">
+            <div class="handy platzhalter" aria-hidden="true"><span>${esc(p.bild[0])}<small>${esc(p.bild[1])}</small><em>${esc(st.platzhalter)}</em></span></div>
+            <div>
+              <p class="wann">${esc(p.wann)}${p.neu ? ` <span class="neu">${st.neu}</span>` : ''}</p>
+              <h3>${esc(p.titel)}</h3>
+              <ul class="punkte">
+${p.punkte.map(([b, t]) => `                <li><b>${esc(b)}</b> <span>${esc(t)}</span></li>`).join('\n')}
+              </ul>
+            </div>
+          </div>`,
+    )
+    .join('\n');
+  return `  <main>
+    <section class="held breite">
+      <div>
+        <span class="schild">${esc(st.schild)}</span>
+        <h1>${st.h1}</h1>
+        <p class="slogan">${st.slogan.map((z) => `<span><span class="d">${esc(z[0])}</span>${esc(z.slice(1))}</span>`).join(' ')}</p>
+        <p>${esc(st.text)}</p>
+        <div class="aufruf">${st.knoepfe.map(([h, t], i) => `<a class="knopf${i ? ' rand' : ''}" href="${h}">${esc(t)}</a>`).join('')}</div>
+        <ul class="eckdaten">${st.eckdaten.map(([z, t]) => `<li><b>${z}</b>${esc(t)}</li>`).join('')}</ul>
+      </div>
+      <div class="bild"><img src="${w}logo-512.png" alt="PikeD" width="320" height="320"></div>
+    </section>
+
+    <section id="geheim" class="band">
+      <div class="breite">
+        <div class="abschnitt-kopf"><h2>${esc(st.geheim.titel)}</h2><p>${esc(st.geheim.text)}</p></div>
+        <div class="zwei">
+          <div class="liste"><h3>${esc(st.geheim.bleibt.titel)}</h3>
+            ${liste(st.geheim.bleibt.punkte)}
+          </div>
+          <div class="liste nie"><h3>${esc(st.geheim.nie.titel)}</h3>
+            ${liste(st.geheim.nie.punkte)}
+          </div>
+        </div>
+        <div class="versprechen">${st.geheim.versprechen.map(([b, t]) => `<p><b>${esc(b)}</b>${esc(t)}</p>`).join('')}</div>
+      </div>
+    </section>
+
+    <section id="tour">
+      <div class="breite">
+        <div class="abschnitt-kopf"><h2>${esc(st.tour.titel)}</h2><p>${esc(st.tour.text)}</p></div>
+        <ul class="wegweiser">${st.tour.phasen.map((p) => `<li><a href="#${p.id}">${esc(p.wann)}</a></li>`).join('')}</ul>
+${phasen}
+      </div>
+    </section>
+
+    <section id="rotlicht" class="band">
+      <div class="breite zwei mitte">
+        <div>
+          <h2>${esc(st.nacht.titel)}</h2>
+          <p>${esc(st.nacht.text)}</p>
+          <button class="knopf" type="button" data-rotlicht aria-pressed="false" data-aus="${esc(st.nacht.probier)}" data-an="${esc(st.nacht.an)}">${esc(st.nacht.probier)}</button>
+        </div>
+        <div class="kleine">${st.nacht.punkte.map(([b, t]) => `<p><b>${esc(b)}</b>${esc(t)}</p>`).join('')}</div>
+      </div>
+    </section>
+
+    <section id="crews">
+      <div class="breite">
+        <div class="abschnitt-kopf"><h2>${esc(st.crews.titel)}</h2><p>${esc(st.crews.text)}</p></div>
+        <div class="versprechen">${st.crews.punkte.map(([b, t]) => `<p><b>${esc(b)}</b>${esc(t)}</p>`).join('')}</div>
+      </div>
+    </section>
+
+    <section id="mitmachen">
+      <div class="breite">
+        <div class="abschnitt-kopf"><h2>${esc(st.mitmachen.titel)}</h2><p>${esc(st.mitmachen.text)}</p></div>
+        <div class="zwei">
+${['test', 'gruender']
+  .map((art) => {
+    const m = st.mitmachen[art];
+    return `          <form class="liste mitmachen" data-liste="${art}" data-sprache="${s.lang}" novalidate>
+            <h3>${esc(m.titel)}</h3>
+            <ul>${m.punkte.map((pk) => `<li><span>✓ ${esc(pk)}</span></li>`).join('')}</ul>
+            <label>${esc(st.mitmachen.email)}<input type="email" name="email" autocomplete="email" required></label>
+            <label>${esc(st.mitmachen.vorname)}<input type="text" name="vorname" autocomplete="given-name" maxlength="40"></label>
+            <input class="falle" type="text" name="firma" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label class="haken"><input type="checkbox" name="einwilligung"> <span>${m.haken}</span></label>
+            <button class="knopf" type="submit">${esc(m.knopf)}</button>
+            <p class="meldung" role="status"></p>
+            <p class="klein">${esc(st.mitmachen.klein)}${art === 'gruender' ? ` <a href="${s.lang === 'de' ? 'gruender/' : 'founder.html'}">${esc(st.mitmachen.bedingungen)}</a>` : ''}</p>
+          </form>`;
+  })
+  .join('\n')}
+        </div>
+        <p class="klein mitte"><a href="${s.lang === 'de' ? 'preise.html' : 'prices.html'}">${esc(st.mitmachen.preise)}</a></p>
+      </div>
+    </section>
+
+    <section id="fragen" class="band">
+      <div class="breite">
+        <div class="abschnitt-kopf"><h2>${esc(st.fragen.titel)}</h2></div>
+        <div class="fragen">
+${st.fragen.liste.map(([f, a]) => `          <details><summary>${esc(f)}</summary><p>${fett(a)}</p></details>`).join('\n')}
+        </div>
+      </div>
+    </section>
+
+    <section id="wir">
+      <div class="breite schmal">
+        <h2>${esc(st.wir.titel)}</h2>
+        <p>${esc(st.wir.text)}</p>
+        <p class="gruss">${esc(st.wir.gruss)}</p>
+      </div>
+    </section>
+
+    <section class="abschnitt breite" id="kontakt">
+      <h2>${esc(st.kontaktTitel)}</h2>
+      <p>${st.kontaktText}</p>
+    </section>
+  </main>
+  <script src="${w}rotlicht.js"></script>
+  <script src="${w}mitmachen.js"></script>`;
+}
 
 // ---------- Nutzungsbedingungen ----------
 const BEDINGUNGEN = {
@@ -201,23 +597,7 @@ for (const k of ['de', 'en']) {
       s,
       st.titel,
       st.beschreibung,
-      `  <main class="breite">
-    <section class="held">
-      <div>
-        <span class="schild">${esc(st.schild)}</span>
-        <h1>${st.h1}</h1>
-        <p>${esc(st.text)}</p>
-      </div>
-      <div class="bild"><img src="${s.wurzel}logo-512.png" alt="PikeD" width="320" height="320"></div>
-    </section>
-    <section class="kacheln">
-${st.kacheln.map(([t, p]) => `      <div class="kachel"><h2>${esc(t)}</h2><p>${esc(p)}</p></div>`).join('\n')}
-    </section>
-    <section class="abschnitt" id="kontakt">
-      <h2>${esc(st.kontaktTitel)}</h2>
-      <p>${st.kontaktText}</p>
-    </section>
-  </main>`,
+      startInhalt(s, st),
       true,
     ),
   );
@@ -232,7 +612,7 @@ ${st.kacheln.map(([t, p]) => `      <div class="kachel"><h2>${esc(t)}</h2><p>${e
   aktuelleSeite = 'datenschutz';
   schreiben(
     ord + s.seiten.datenschutz,
-    rahmen(s, `${s.titelDatenschutz} – PikeD`, s.titelDatenschutz, textSeite(s, s.titelDatenschutz, [...r.datenschutz, s.dieseWebseite], r.stand)),
+    rahmen(s, `${s.titelDatenschutz} – PikeD`, s.titelDatenschutz, textSeite(s, s.titelDatenschutz, [...r.datenschutz, s.warteliste, s.dieseWebseite], r.stand)),
   );
 
   aktuelleSeite = 'bedingungen';
@@ -246,3 +626,194 @@ ${st.kacheln.map(([t, p]) => `      <div class="kachel"><h2>${esc(t)}</h2><p>${e
     ),
   );
 }
+
+// ---------- Preise, Gründer-Bedingungen, Bestätigungsseite (Warteliste) ----------
+const PREISE = {
+  de: {
+    datei: 'preise.html', titel: 'Kostenlos oder PikeD Pro?', seitenTitel: 'Preise – PikeD kostenlos oder Pro',
+    text: 'Alles, was du am Wasser brauchst, ist kostenlos – und bleibt es. Pro bringt die Wasser-Daten, den Köder-Tipp, die Auswertung und die Planung dazu.',
+    kostenlos: 'Kostenlos', pro: 'PikeD Pro', proPreis: '49,99 € im Jahr · oder 5,99 € im Monat · 1 Monat gratis',
+    test: 'Testphase bis 01.05.2027: Für Tester ist alles frei. Testangler bekommen danach ein Jahr PikeD Pro gratis, Gründer von der Warteliste den Gründerpreis von 39,99 € im Jahr.',
+    zeilen: [
+      ['Beißindex', 'Wert für jetzt', 'beste Zeit, 24 Stunden, Begründung, lernt aus deinen Touren'],
+      ['Köder-Tipp', 'Köderart', 'Farbe, Größe, Führung + passende Köder aus deiner Box'],
+      ['Köderbox', 'bis 20 Köder', 'unbegrenzt + Statistik nach Farbe und Größe'],
+      ['Wasser', 'Hochwasser-Lage', 'Wasserstand, Strömung, Fließgeschwindigkeit, Wassertemperatur, Satellit'],
+      ['Wetter', '7 Tage, Luftdruck 24 Std.', '14 Tage, Luftdruck 3 Tage, Wind aufs Ufer'],
+      ['Gewässer-Karte', 'dein Heimatland + Grenzgewässer', 'alle 13 Länder'],
+      ['Touren mit Strecke', 'Strecke der letzten 30 Tage', 'alle Touren für immer'],
+      ['Fangbuch', 'alle Fänge, Details 30 Tage', 'alle Details + ausführliche Statistik'],
+      ['Fangfoto', 'ohne Selbstauslöser, mit Wasserzeichen', 'Selbstauslöser, ohne Wasserzeichen, Foto-Schutz'],
+      ['Planen', '3 Spots, 1 Angeltag, 1 Schein, 1 Packlisten-Vorlage', 'unbegrenzt + Erinnerungen'],
+      ['Hinweise', 'Gewitter und Sturm', 'Luftdruck-Umschwung, Regen, Sonnenzeiten'],
+      ['Crews', 'beitreten, 3 Fänge im Monat teilen', 'gründen, unbegrenzt teilen'],
+      ['Sicherung', 'als Datei', 'automatische Cloud-Sicherung'],
+      ['Immer kostenlos', 'Fänge eintragen, Schonzeit-Warnung, Rotlicht, Köder-Lexikon, 10 Sprachen', '✓'],
+    ],
+    stand: 'Stand November 2026 – die genaue Aufteilung kann sich bis zum Start noch leicht ändern.',
+  },
+  en: {
+    datei: 'prices.html', titel: 'Free or PikeD Pro?', seitenTitel: 'Pricing – PikeD free or Pro',
+    text: 'Everything you need at the water is free – and stays free. Pro adds the water data, the lure tip, the analysis and the planning.',
+    kostenlos: 'Free', pro: 'PikeD Pro', proPreis: '€49.99 a year · or €5.99 a month · 1 month free',
+    test: 'Test phase until 1 May 2027: everything is free for testers. Test anglers then get one year of PikeD Pro free, founders from the waiting list the founder price of €39.99 a year.',
+    zeilen: [
+      ['Bite index', 'value for now', 'best time, 24 hours, reasons, learns from your trips'],
+      ['Lure tip', 'lure type', 'colour, size, retrieve + matching lures from your box'],
+      ['Lure box', 'up to 20 lures', 'unlimited + statistics by colour and size'],
+      ['Water', 'flood situation', 'water level, current, flow speed, water temperature, satellite'],
+      ['Weather', '7 days, pressure 24 h', '14 days, pressure 3 days, wind onto the bank'],
+      ['Water map', 'your home country + border waters', 'all 13 countries'],
+      ['Trips with route', 'route of the last 30 days', 'all trips forever'],
+      ['Catch log', 'all catches, details 30 days', 'all details + detailed statistics'],
+      ['Catch photo', 'no self-timer, with watermark', 'self-timer, no watermark, photo protection'],
+      ['Planning', '3 spots, 1 fishing day, 1 permit, 1 packing template', 'unlimited + reminders'],
+      ['Alerts', 'thunderstorm and gale', 'pressure change, rain, sun times'],
+      ['Crews', 'join, share 3 catches a month', 'start crews, share without limit'],
+      ['Backup', 'as a file', 'automatic cloud backup'],
+      ['Always free', 'log catches, closed-season warning, red light, lure guide, 10 languages', '✓'],
+    ],
+    stand: 'As of November 2026 – the exact split may still change slightly before the launch.',
+  },
+};
+
+const GRUENDER_SEITE = {
+  de: {
+    datei: 'gruender/index.html', titel: 'Gründerpreis PikeD Pro',
+    punkte: [
+      'PikeD Pro zum Gründerpreis von 39,99 € pro Jahr statt regulär 49,99 € pro Jahr bzw. 5,99 € pro Monat (12 × 5,99 € = 71,88 € im Jahr).',
+      'Der Gründerpreis gilt, solange dein Abo ohne Unterbrechung läuft – vorbehaltlich Anpassungen durch den App Store aufgrund von Steuer- oder Währungsänderungen.',
+      'Das Abo verlängert sich nach den Bedingungen des App Store, bis du kündigst.',
+      'Inklusive Gründerstatus (Abzeichen) in der App, solange das Gründer-Abo aktiv ist.',
+      'Kündigst du oder läuft dein Abo aus, entfallen Gründerpreis und Gründerstatus. Ein späteres Abo ist nur zum dann gültigen Normalpreis möglich.',
+      'Warteliste: Der Gründerpreis kann nur bis einschließlich 15.05.2027 abgeschlossen werden und nur mit der E-Mail-Adresse, die auf der Warteliste bestätigt wurde (oder mit dem Gründer-Code aus der Mail).',
+      'Testangler: erhalten ab dem Start (01.05.2027) 1 Jahr PikeD Pro kostenlos. Danach können sie den Gründerpreis ohne Frist abschließen. Das Gratisjahr verlängert sich nicht automatisch und kostet nichts.',
+      'Das Gründer-Abo startet mit 1 Monat gratis.',
+      'Abschluss, Zahlung und Kündigung laufen über den App Store. Kündigen kannst du jederzeit in deinen Store-Einstellungen.',
+      'Gesetzliche Rechte (z. B. Widerrufsrecht) bleiben unberührt.',
+    ],
+  },
+  en: {
+    datei: 'en/founder.html', titel: 'PikeD Pro founder price',
+    punkte: [
+      'PikeD Pro at the founder price of €39.99 per year instead of the regular €49.99 per year or €5.99 per month (12 × €5.99 = €71.88 per year).',
+      'The founder price applies for as long as your subscription runs without a break – subject to adjustments by the App Store due to tax or currency changes.',
+      'The subscription renews according to the App Store terms until you cancel.',
+      'Includes founder status (badge) in the app for as long as the founder subscription is active.',
+      'If you cancel or your subscription expires, the founder price and founder status end. A later subscription is only possible at the regular price valid then.',
+      'Waiting list: the founder price can only be taken up until and including 15 May 2027 and only with the email address confirmed on the waiting list (or with the founder code from the email).',
+      'Test anglers: get 1 year of PikeD Pro free from the launch (1 May 2027). After that they can take the founder price without a deadline. The free year does not renew automatically and costs nothing.',
+      'The founder subscription starts with 1 month free.',
+      'Purchase, payment and cancellation run via the App Store. You can cancel at any time in your store settings.',
+      'Statutory rights (e.g. right of withdrawal) remain unaffected.',
+    ],
+  },
+};
+
+for (const k of ['de', 'en']) {
+  const s = SPRACHE[k];
+  const pr = PREISE[k];
+  const ord = k === 'de' ? '' : 'en/';
+  aktuelleSeite = 'start';
+  schreiben(
+    ord + pr.datei,
+    rahmen(
+      s,
+      pr.seitenTitel,
+      pr.text,
+      `  <main class="breite preise">
+    <p class="zurueck"><a href="${s.seiten.start}">${s.zurueck}</a></p>
+    <h1>${esc(pr.titel)}</h1>
+    <p>${esc(pr.text)}</p>
+    <div class="preis-kopf"><b>${esc(pr.pro)}</b><span>${esc(pr.proPreis)}</span></div>
+    <p class="hinweis-box">${esc(pr.test)}</p>
+    <table class="vergleich">
+      <thead><tr><th></th><th>${esc(pr.kostenlos)}</th><th>${esc(pr.pro)}</th></tr></thead>
+      <tbody>
+${pr.zeilen.map(([a, b, c]) => `        <tr><th>${esc(a)}</th><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join('\n')}
+      </tbody>
+    </table>
+    <p class="klein">${esc(pr.stand)}</p>
+  </main>`,
+    ).replace('<meta name="robots" content="noindex">\n  ', ''),
+  );
+
+  const g = GRUENDER_SEITE[k];
+  const wurzel = k === 'de' ? '../' : '../';
+  const sg = k === 'de' ? { ...s, wurzel: '../', seiten: Object.fromEntries(Object.entries(s.seiten).map(([a, b]) => [a, '../' + b])), andere: '../en/' } : s;
+  schreiben(
+    g.datei,
+    rahmen(
+      sg,
+      `${g.titel} – PikeD`,
+      g.titel,
+      `  <main class="text">
+    <p class="zurueck"><a href="${sg.seiten.start}">${s.zurueck}</a></p>
+    <h1>${esc(g.titel)}</h1>
+    <ul>
+${g.punkte.map((pk) => `      <li>${esc(pk)}</li>`).join('\n')}
+    </ul>
+    <p class="klein">${k === 'de' ? 'Stand: November 2026' : 'As of November 2026 · The German version is legally binding.'}</p>
+  </main>`,
+    ),
+  );
+  void wurzel;
+}
+
+// Bestätigungsseite für die Links aus den Mails (zweisprachig über ?l=en): erst der Knopf schickt an den Server
+aktuelleSeite = 'start';
+schreiben(
+  'warteliste.html',
+  rahmen(
+    SPRACHE.de,
+    'Bestätigung – PikeD',
+    'Anmeldung bestätigen oder abmelden',
+    `  <main class="text warteliste">
+    <h1 id="titel">PikeD</h1>
+    <p id="text"></p>
+    <button class="knopf" id="knopf" type="button" hidden></button>
+    <p><a href="index.html" id="zurueck">← zurück zu PikeD</a></p>
+  </main>
+  <script>
+  (function () {
+    var ADRESSE = 'https://rhbozjgtheqnqjlsdkmz.supabase.co/functions/v1/warteliste';
+    var p = new URLSearchParams(location.search);
+    var en = p.get('l') === 'en';
+    var T = en ? {
+      b: ['Confirm founder price', 'Please confirm your email address to secure your founder price.', 'Confirm now'],
+      tb: ['Confirm test angler', 'Please confirm your sign-up as a test angler.', 'Confirm now'],
+      x: ['Unsubscribe', 'Do you want to remove your email address from the PikeD list?', 'Unsubscribe now'],
+      ok: 'Done – your founder price is secured{nr}! We have sent you an email with your founder code.',
+      testok: 'Done – you are a PikeD test angler{nr}! We have sent you an email with your founder code.',
+      testvoll: 'Sorry – all test angler spots are taken. You can still secure the founder price on piked.app.',
+      abgemeldet: 'You have been unsubscribed. We have deleted your email address.', fehler: 'This link is no longer valid.', nr: ' (founder no. {n})', zurueck: '← back to PikeD', moment: 'One moment …'
+    } : {
+      b: ['Gründerpreis bestätigen', 'Bitte bestätige deine E-Mail-Adresse, damit dein Gründerpreis gesichert ist.', 'Jetzt bestätigen'],
+      tb: ['Testangler bestätigen', 'Bitte bestätige deine Anmeldung als Testangler.', 'Jetzt bestätigen'],
+      x: ['Abmelden', 'Möchtest du deine E-Mail-Adresse von der PikeD-Liste löschen?', 'Jetzt abmelden'],
+      ok: 'Geschafft – dein Gründerpreis ist gesichert{nr}! Wir haben dir eine Mail mit deinem Gründer-Code geschickt.',
+      testok: 'Geschafft – du bist PikeD-Testangler{nr}! Wir haben dir eine Mail mit deinem Gründer-Code geschickt.',
+      testvoll: 'Schade – alle Testangler-Plätze sind vergeben. Den Gründerpreis kannst du dir auf piked.app trotzdem sichern.',
+      abgemeldet: 'Du bist abgemeldet. Wir haben deine E-Mail-Adresse gelöscht.', fehler: 'Dieser Link gilt nicht mehr.', nr: ' (Gründer Nr. {n})', zurueck: '← zurück zu PikeD', moment: 'Einen Moment …'
+    };
+    if (en) { document.documentElement.lang = 'en'; document.getElementById('zurueck').href = 'en/'; }
+    document.getElementById('zurueck').textContent = T.zurueck;
+    var titel = document.getElementById('titel'), text = document.getElementById('text'), knopf = document.getElementById('knopf');
+    var aktion = ['b', 'tb', 'x', 'tx'].find(function (a) { return p.get(a); });
+    if (!aktion) { text.textContent = T.fehler; return; }
+    var t = T[aktion === 'tx' ? 'x' : aktion];
+    titel.textContent = t[0]; text.textContent = t[1]; knopf.textContent = t[2]; knopf.hidden = false;
+    knopf.addEventListener('click', function () {
+      knopf.disabled = true; text.textContent = T.moment;
+      fetch(ADRESSE, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ aktion: aktion, token: p.get(aktion) }) })
+        .then(function (r) { return r.json(); })
+        .then(function (a) {
+          knopf.hidden = true;
+          text.textContent = (T[a.s] || T.fehler).replace('{nr}', a.nr ? T.nr.replace('{n}', a.nr) : '');
+        })
+        .catch(function () { knopf.disabled = false; text.textContent = T.fehler; });
+    });
+  })();
+  </script>`,
+  ),
+);

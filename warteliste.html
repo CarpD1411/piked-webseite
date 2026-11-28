@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bestätigung – PikeD</title>
+  <meta name="description" content="Anmeldung bestätigen oder abmelden">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+  <header class="leiste">
+    <div class="breite">
+      <a class="marke" href="index.html"><img src="logo.svg" alt="" width="36" height="36"><span>Pike<span class="d">D</span></span></a>
+      <nav>
+        <a href="index.html#kontakt">Kontakt</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="en/index.html" lang="en">English</a>
+      </nav>
+    </div>
+  </header>
+  <main class="text warteliste">
+    <h1 id="titel">PikeD</h1>
+    <p id="text"></p>
+    <button class="knopf" id="knopf" type="button" hidden></button>
+    <p><a href="index.html" id="zurueck">← zurück zu PikeD</a></p>
+  </main>
+  <script>
+  (function () {
+    var ADRESSE = 'https://rhbozjgtheqnqjlsdkmz.supabase.co/functions/v1/warteliste';
+    var p = new URLSearchParams(location.search);
+    var en = p.get('l') === 'en';
+    var T = en ? {
+      b: ['Confirm founder price', 'Please confirm your email address to secure your founder price.', 'Confirm now'],
+      tb: ['Confirm test angler', 'Please confirm your sign-up as a test angler.', 'Confirm now'],
+      x: ['Unsubscribe', 'Do you want to remove your email address from the PikeD list?', 'Unsubscribe now'],
+      ok: 'Done – your founder price is secured{nr}! We have sent you an email with your founder code.',
+      testok: 'Done – you are a PikeD test angler{nr}! We have sent you an email with your founder code.',
+      testvoll: 'Sorry – all test angler spots are taken. You can still secure the founder price on piked.app.',
+      abgemeldet: 'You have been unsubscribed. We have deleted your email address.', fehler: 'This link is no longer valid.', nr: ' (founder no. {n})', zurueck: '← back to PikeD', moment: 'One moment …'
+    } : {
+      b: ['Gründerpreis bestätigen', 'Bitte bestätige deine E-Mail-Adresse, damit dein Gründerpreis gesichert ist.', 'Jetzt bestätigen'],
+      tb: ['Testangler bestätigen', 'Bitte bestätige deine Anmeldung als Testangler.', 'Jetzt bestätigen'],
+      x: ['Abmelden', 'Möchtest du deine E-Mail-Adresse von der PikeD-Liste löschen?', 'Jetzt abmelden'],
+      ok: 'Geschafft – dein Gründerpreis ist gesichert{nr}! Wir haben dir eine Mail mit deinem Gründer-Code geschickt.',
+      testok: 'Geschafft – du bist PikeD-Testangler{nr}! Wir haben dir eine Mail mit deinem Gründer-Code geschickt.',
+      testvoll: 'Schade – alle Testangler-Plätze sind vergeben. Den Gründerpreis kannst du dir auf piked.app trotzdem sichern.',
+      abgemeldet: 'Du bist abgemeldet. Wir haben deine E-Mail-Adresse gelöscht.', fehler: 'Dieser Link gilt nicht mehr.', nr: ' (Gründer Nr. {n})', zurueck: '← zurück zu PikeD', moment: 'Einen Moment …'
+    };
+    if (en) { document.documentElement.lang = 'en'; document.getElementById('zurueck').href = 'en/'; }
+    document.getElementById('zurueck').textContent = T.zurueck;
+    var titel = document.getElementById('titel'), text = document.getElementById('text'), knopf = document.getElementById('knopf');
+    var aktion = ['b', 'tb', 'x', 'tx'].find(function (a) { return p.get(a); });
+    if (!aktion) { text.textContent = T.fehler; return; }
+    var t = T[aktion === 'tx' ? 'x' : aktion];
+    titel.textContent = t[0]; text.textContent = t[1]; knopf.textContent = t[2]; knopf.hidden = false;
+    knopf.addEventListener('click', function () {
+      knopf.disabled = true; text.textContent = T.moment;
+      fetch(ADRESSE, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ aktion: aktion, token: p.get(aktion) }) })
+        .then(function (r) { return r.json(); })
+        .then(function (a) {
+          knopf.hidden = true;
+          text.textContent = (T[a.s] || T.fehler).replace('{nr}', a.nr ? T.nr.replace('{n}', a.nr) : '');
+        })
+        .catch(function () { knopf.disabled = false; text.textContent = T.fehler; });
+    });
+  })();
+  </script>
+  <footer>
+    <div class="breite">
+      <span>Gewässerdaten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a></span>
+      <span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a></span>
+    </div>
+  </footer>
+</body>
+</html>
