@@ -154,7 +154,9 @@ main > section { padding: 56px 0; }
 .warteliste .knopf { margin: 8px 0 24px; }
 @media (max-width: 760px) { .vergleich { font-size: 14px; } .vergleich tbody th { width: 30%; } }
 
-.mitmachen-einzeln { max-width: 560px; }
+.mitmachen-einzeln { max-width: 560px; display: grid; gap: 20px; }
+.held-handy { width: min(260px, 60vw); }
+.held .bild .held-handy img { width: 100%; height: 100%; border-radius: 0; box-shadow: none; object-fit: cover; }
 .voll-hinweis { background: var(--flaeche); border: 2px solid var(--akzent); border-radius: 14px; padding: 14px 16px; color: var(--text) !important; }
 .mitmachen .frei { color: var(--akzent-hell) !important; font-family: var(--marke); font-weight: 600; font-size: 18px; margin: 0 0 8px; }
 
@@ -193,7 +195,8 @@ footer a { color: var(--nebentext); }
 @media (max-width: 760px) {
   .held { grid-template-columns: 1fr; padding-top: 32px; }
   .held .bild { order: -1; justify-self: start; }
-  .held .bild img { width: 120px; }
+  .held .bild img { width: 100%; }
+  .held-handy { width: 150px; }
   .kacheln { grid-template-columns: 1fr; }
   .leiste nav { gap: 14px; }
 }

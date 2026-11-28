@@ -26,14 +26,39 @@ const mitLinks = (s) => esc(s).replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, (m) => `<a hr
 const SPRACHE = {
   de: {
     lang: 'de', wurzel: '', andere: 'en/', andereName: 'English',
-    seiten: { start: 'index.html', datenschutz: 'datenschutz.html', impressum: 'impressum.html', bedingungen: 'nutzungsbedingungen.html' },
-    nav: { datenschutz: 'Datenschutz', impressum: 'Impressum', bedingungen: 'Nutzungsbedingungen', kontakt: 'Kontakt' },
+    seiten: { start: 'index.html', datenschutz: 'datenschutz.html', impressum: 'impressum.html', bedingungen: 'nutzungsbedingungen.html', loeschen: 'konto-loeschen.html', testplan: 'testplan.html' },
+    nav: { datenschutz: 'Datenschutz', impressum: 'Impressum', bedingungen: 'Nutzungsbedingungen', kontakt: 'Kontakt', hilfe: 'Hilfe & FAQ', loeschen: 'Konto löschen' },
     zurueck: '← zurück zu PikeD',
     fuss: 'Gewässerdaten ©',
     osm: 'OpenStreetMap-Mitwirkende',
     titelDatenschutz: 'Datenschutzerklärung',
     titelImpressum: 'Impressum',
     titelBedingungen: 'Nutzungsbedingungen',
+    assistent: {
+      id: 'assistent',
+      titel: 'Hilfe-Assistentin „Frag PikeD“ und Vorlesen',
+      absaetze: [
+        'Auf piked.app/hilfe beantwortet die KI-Assistentin Kim Fragen zu PikeD – nur aus unseren Hilfe-Texten. Deine Frage und die letzten Nachrichten des Gesprächs schicken wir über unseren Server (Supabase, Irland) an Anthropic PBC (USA), das KI-Modell Claude erzeugt die Antwort. Anthropic verwendet die Inhalte nicht zum Training und löscht sie nach kurzer Zeit. Für die Übermittlung in die USA gilt das EU-US Data Privacy Framework, zusätzlich die Standardvertragsklauseln.',
+        'Wir speichern die Frage selbst, die Sprache und ob sie beantwortet wurde – ohne IP-Adresse und ohne Namen –, um die Hilfe zu verbessern, und löschen sie nach 365 Tagen. Gegen Missbrauch zählen wir Fragen pro Tag mit einer Prüfsumme aus IP-Adresse und einem geheimen Wert, die täglich wechselt. Bitte tipp keine persönlichen Daten ein.',
+        'Vorlesen: Tippst du auf den Lautsprecher, wird die Antwort von Google Cloud Text-to-Speech (Google Ireland / Google LLC, USA) gesprochen; übertragen wird nur der Antworttext. Klappt das nicht, liest dein Gerät selbst vor. Sprichst du eine Frage ein, übernimmt die Spracherkennung deines Browsers (z. B. Apple oder Google) die Umwandlung – wir bekommen nur den Text.',
+        'Rechtsgrundlage ist unser berechtigtes Interesse an einer guten Hilfe (Art. 6 Abs. 1 lit. f DSGVO). Die Nutzung ist freiwillig – alle Antworten stehen auch in der Hilfe zum Nachlesen.',
+      ],
+    },
+    zaehler: {
+      id: 'besucher',
+      titel: 'Besucherzähler (ohne Cookies)',
+      absaetze: [
+        'Beim Öffnen einer Seite schickt piked.app einmal an unseren Server (Supabase, Irland): welche Seite, die Seitensprache, die Browsersprache, woher du kamst (z. B. „instagram“ aus dem Link oder die verweisende Domain) und ob du ein Handy nutzt. Dazu speichern wir eine Prüfsumme aus IP-Adresse, Browser, Tag und einem geheimen Wert – sie wechselt jeden Tag und dient nur dazu, Besucher pro Tag nicht doppelt zu zählen. Die IP-Adresse selbst speichern wir nicht, Cookies oder Speicher auf deinem Gerät verwenden wir nicht.',
+        'Rechtsgrundlage ist unser berechtigtes Interesse zu verstehen, wie viele Besucher kommen und welche Werbung wirkt (Art. 6 Abs. 1 lit. f DSGVO). Die Daten löschen wir nach 14 Monaten.',
+      ],
+    },
+    testflight: {
+      id: 'testflight',
+      titel: 'Einladung über TestFlight',
+      absaetze: [
+        'Testangler laden PikeD über TestFlight, die Test-App von Apple. Dafür schicken wir dir einen öffentlichen Einladungslink per Mail. Beim Einlösen verarbeitet Apple deine Apple-ID und Angaben zu deinem Gerät, und du kannst uns über TestFlight Feedback und Absturzberichte schicken. Dafür gelten die Datenschutzbestimmungen von Apple. Rechtsgrundlage ist die Teilnahme an der Testphase (Art. 6 Abs. 1 lit. b DSGVO).',
+      ],
+    },
     warteliste: {
       id: 'warteliste',
       titel: 'Testangler und Warteliste (Gründerpreis)',
@@ -53,14 +78,39 @@ const SPRACHE = {
   },
   en: {
     lang: 'en', wurzel: '../', andere: '../', andereName: 'Deutsch',
-    seiten: { start: 'index.html', datenschutz: 'privacy.html', impressum: 'imprint.html', bedingungen: 'terms.html' },
-    nav: { datenschutz: 'Privacy', impressum: 'Imprint', bedingungen: 'Terms of use', kontakt: 'Contact' },
+    seiten: { start: 'index.html', datenschutz: 'privacy.html', impressum: 'imprint.html', bedingungen: 'terms.html', loeschen: 'delete-account.html', testplan: 'test-plan.html' },
+    nav: { datenschutz: 'Privacy', impressum: 'Imprint', bedingungen: 'Terms of use', kontakt: 'Contact', hilfe: 'Help & FAQ', loeschen: 'Delete account' },
     zurueck: '← back to PikeD',
     fuss: 'Water data ©',
     osm: 'OpenStreetMap contributors',
     titelDatenschutz: 'Privacy policy',
     titelImpressum: 'Imprint',
     titelBedingungen: 'Terms of use',
+    assistent: {
+      id: 'assistent',
+      titel: 'Help assistant “Ask PikeD” and read-aloud',
+      absaetze: [
+        'On piked.app/hilfe the AI assistant Kim answers questions about PikeD – only from our help texts. We send your question and the last messages of the conversation via our server (Supabase, Ireland) to Anthropic PBC (USA); the AI model Claude creates the answer. Anthropic does not use the content for training and deletes it after a short time. Transfers to the USA are covered by the EU-US Data Privacy Framework and the standard contractual clauses.',
+        'We store the question itself, the language and whether it was answered – without IP address and without names – to improve the help, and delete it after 365 days. To prevent abuse we count questions per day using a checksum of the IP address and a secret value that changes daily. Please do not type in personal data.',
+        'Read-aloud: if you tap the speaker, the answer is spoken by Google Cloud Text-to-Speech (Google Ireland / Google LLC, USA); only the answer text is transmitted. If that fails, your device reads it out itself. If you speak a question, your browser’s speech recognition (e.g. Apple or Google) converts it – we only receive the text.',
+        'The legal basis is our legitimate interest in good help (Art. 6(1)(f) GDPR). Use is voluntary – all answers can also be read in the help.',
+      ],
+    },
+    zaehler: {
+      id: 'besucher',
+      titel: 'Visitor counter (no cookies)',
+      absaetze: [
+        'When a page opens, piked.app sends once to our server (Supabase, Ireland): which page, the page language, the browser language, where you came from (e.g. “instagram” from the link or the referring domain) and whether you use a phone. We also store a checksum of IP address, browser, day and a secret value – it changes every day and only serves to count visitors per day once. We do not store the IP address itself and use no cookies or storage on your device.',
+        'The legal basis is our legitimate interest in understanding how many visitors come and which advertising works (Art. 6(1)(f) GDPR). We delete the data after 14 months.',
+      ],
+    },
+    testflight: {
+      id: 'testflight',
+      titel: 'Invitation via TestFlight',
+      absaetze: [
+        'Test anglers install PikeD via TestFlight, Apple’s test app. For this we email you a public invitation link. When you redeem it, Apple processes your Apple ID and device information, and you can send us feedback and crash reports via TestFlight. Apple’s privacy policy applies. The legal basis is taking part in the test phase (Art. 6(1)(b) GDPR).',
+      ],
+    },
     warteliste: {
       id: 'warteliste',
       titel: 'Test anglers and waiting list (founder price)',
@@ -104,7 +154,7 @@ ${
     ? `        <a href="#tour">${START[s.lang].nav.funktionen}</a>
         <a href="#crews">${START[s.lang].nav.crews}</a>
         <a href="${s.lang === 'de' ? 'preise.html' : 'prices.html'}">${START[s.lang].nav.preise}</a>
-        <a href="#fragen">${START[s.lang].nav.fragen}</a>
+        <a href="${s.wurzel}hilfe/">${START[s.lang].nav.hilfe}</a>
         <button class="mond" type="button" data-rotlicht aria-pressed="false" title="${START[s.lang].nav.rotlichtTitel}"><span class="punkt" aria-hidden="true"></span>${START[s.lang].nav.rotlicht}</button>
         <a href="${s.andere}" lang="${s === SPRACHE.de ? 'en' : 'de'}" hreflang="${s === SPRACHE.de ? 'en' : 'de'}">${s.andereName}</a>
         <a class="knopf klein" href="#mitmachen">${START[s.lang].nav.mitmachen}</a>`
@@ -119,9 +169,10 @@ ${inhalt}
   <footer>
     <div class="breite">
       <span>${s.fuss} <a href="https://www.openstreetmap.org/copyright">${s.osm}</a>${startseite ? ` · ${esc(START[s.lang].geoapify).replace('Geoapify', '<a href="https://www.geoapify.com/">Geoapify</a>')}` : ''}</span>
-      <span><a href="${s.seiten.impressum}">${s.nav.impressum}</a> · <a href="${s.seiten.datenschutz}">${s.nav.datenschutz}</a> · <a href="${s.seiten.bedingungen}">${s.nav.bedingungen}</a></span>
+      <span><a href="${s.wurzel}hilfe/">${s.nav.hilfe}</a> · <a href="${s.seiten.impressum}">${s.nav.impressum}</a> · <a href="${s.seiten.datenschutz}">${s.nav.datenschutz}</a> · <a href="${s.seiten.bedingungen}">${s.nav.bedingungen}</a> · <a href="${s.seiten.loeschen}">${s.nav.loeschen}</a></span>
     </div>
   </footer>
+  <script src="${s.wurzel}zaehler.js" defer></script>
 </body>
 </html>
 `;
@@ -190,12 +241,12 @@ const START = {
   de: {
     titel: 'PikeD – die App für Raubfischangler: Beißindex, Fangbuch, Köderbox',
     beschreibung: 'PikeD ist die App für Raubfischangler: Beißindex für Hecht, Zander und Barsch, Pegel und Strömung, Köder-Tipp, Fangbuch mit Köderbox und Touren mit Strecke. Deine Spots bleiben auf deinem Handy.',
-    nav: { funktionen: 'Funktionen', crews: 'Crews', fragen: 'Fragen', rotlicht: 'Rotlicht', rotlichtTitel: 'Rotlicht-Modus', mitmachen: 'Testangler werden', preise: 'Preise' },
+    nav: { funktionen: 'Funktionen', crews: 'Crews', fragen: 'Fragen', rotlicht: 'Rotlicht', rotlichtTitel: 'Rotlicht-Modus', mitmachen: 'Testangler werden', preise: 'Kostenlos & Pro', hilfe: 'Hilfe & FAQ' },
     schild: 'Bald im App Store · Testphase läuft',
     h1: 'Die App für <span>Raubfischangler</span>.',
     slogan: ['Dein Revier.', 'Deine Köder.', 'Dein nächster Drill.'],
     text: 'Hecht, Zander, Barsch und Wels: PikeD sagt dir, wann es sich lohnt, welcher Köder passt und was das Wasser gerade macht. Fänge trägst du in Sekunden ein, deine Spots bleiben auf deinem Handy.',
-    knoepfe: [['#tour', 'Funktionen ansehen'], ['#kontakt', 'Kontakt']],
+    knoepfe: [['#mitmachen', 'Jetzt Testangler werden'], ['#tour', 'Funktionen ansehen']],
     eckdaten: [['13', 'Länder mit Gewässern, offline'], ['10', 'Sprachen'], ['16', 'Bundesländer mit Schonzeiten']],
 
     geheim: {
@@ -292,7 +343,7 @@ const START = {
       titel: 'Testangler gesucht.',
       text: 'PikeD startet am 01.05.2027 im App Store. Vorher suchen wir 200 Raubfischangler, die PikeD am Wasser testen – als Dankeschön gibt es ein Jahr PikeD Pro gratis.',
       test: { titel: 'Testangler werden', punkte: ['PikeD jetzt testen (iPhone, über TestFlight)', '1 Jahr PikeD Pro gratis ab dem Start', 'Danach der Gründerpreis – und dein Gründer-Abzeichen'], knopf: 'Testangler werden', haken: 'Ich möchte als Testangler mitmachen und Mails zur Testphase und zu meinem Gründerpreis bekommen (Abmelden jederzeit). Mehr in der <a href="datenschutz.html#warteliste">Datenschutzerklärung</a>.' },
-      gruender: { titel: 'Gründerpreis sichern', punkte: ['PikeD Pro für 39,99 € statt 49,99 € im Jahr', 'Solange dein Abo läuft – mit 1 Monat gratis', 'Gründer-Abzeichen in der App'], knopf: 'Gründerpreis sichern', haken: 'Ich möchte Infos zu PikeD und zu meinem Gründerpreis per Mail bekommen (Abmelden jederzeit). Mehr in der <a href="datenschutz.html#warteliste">Datenschutzerklärung</a>.' },
+      gruender: { titel: 'Testplatz verpasst? Sichere dir den Gründerpreis.', titelVorn: 'Gründerpreis sichern', punkte: ['PikeD Pro für 39,99 € statt 49,99 € im Jahr', 'Solange dein Abo läuft – mit 1 Monat gratis', 'Gründer-Abzeichen in der App'], knopf: 'Gründerpreis sichern', haken: 'Ich möchte Infos zu PikeD und zu meinem Gründerpreis per Mail bekommen (Abmelden jederzeit). Mehr in der <a href="datenschutz.html#warteliste">Datenschutzerklärung</a>.' },
       vollTitel: 'Alle Testangler-Plätze sind vergeben – danke!', vollText: 'Verpasst? Sichere dir jetzt den Gründerpreis.', frei: 'Noch {n} Plätze frei',
       email: 'Deine E-Mail-Adresse', vorname: 'Vorname (freiwillig)', klein: 'Du bekommst eine Mail zur Bestätigung. Nur bestätigte Adressen zählen.', bedingungen: 'Bedingungen zum Gründerpreis', preise: 'Kostenlos & Pro im Vergleich',
     },
@@ -312,12 +363,12 @@ const START = {
   en: {
     titel: 'PikeD – the app for predator anglers: bite index, catch log, lure box',
     beschreibung: 'PikeD is the app for predator anglers: bite index for pike, zander and perch, river levels and current, lure tips, catch log with lure box and trips with route. Your spots stay on your phone.',
-    nav: { funktionen: 'Features', crews: 'Crews', fragen: 'FAQ', rotlicht: 'Red light', rotlichtTitel: 'Red-light mode', mitmachen: 'Become a tester', preise: 'Pricing' },
+    nav: { funktionen: 'Features', crews: 'Crews', fragen: 'FAQ', rotlicht: 'Red light', rotlichtTitel: 'Red-light mode', mitmachen: 'Become a tester', preise: 'Free & Pro', hilfe: 'Help & FAQ' },
     schild: 'Coming soon to the App Store · test phase running',
     h1: 'The app for <span>predator anglers</span>.',
     slogan: ['Your water.', 'Your lures.', 'Your next fish.'],
     text: 'Pike, zander, perch and catfish: PikeD tells you when it is worth going, which lure fits and what the water is doing right now. You log catches in seconds, and your spots stay on your phone.',
-    knoepfe: [['#tour', 'See the features'], ['#kontakt', 'Contact']],
+    knoepfe: [['#mitmachen', 'Become a test angler'], ['#tour', 'See the features']],
     eckdaten: [['13', 'countries with waters, offline'], ['10', 'languages'], ['16', 'German states with closed seasons']],
 
     geheim: {
@@ -414,7 +465,7 @@ const START = {
       titel: 'Test anglers wanted.',
       text: 'PikeD launches on 1 May 2027 in the App Store. Before that we are looking for 200 predator anglers to test PikeD at the water – as a thank you you get one year of PikeD Pro free.',
       test: { titel: 'Become a test angler', punkte: ['Test PikeD now (iPhone, via TestFlight)', '1 year of PikeD Pro free from the launch', 'Then the founder price – and your founder badge'], knopf: 'Become a test angler', haken: 'I would like to take part as a test angler and receive emails about the test phase and my founder price (unsubscribe at any time). More in the <a href="privacy.html#warteliste">privacy policy</a>.' },
-      gruender: { titel: 'Secure the founder price', punkte: ['PikeD Pro for €39.99 instead of €49.99 a year', 'As long as your subscription runs – with 1 month free', 'Founder badge in the app'], knopf: 'Secure founder price', haken: 'I would like to receive information about PikeD and my founder price by email (unsubscribe at any time). More in the <a href="privacy.html#warteliste">privacy policy</a>.' },
+      gruender: { titel: 'Missed a test spot? Secure the founder price.', titelVorn: 'Secure the founder price', punkte: ['PikeD Pro for €39.99 instead of €49.99 a year', 'As long as your subscription runs – with 1 month free', 'Founder badge in the app'], knopf: 'Secure founder price', haken: 'I would like to receive information about PikeD and my founder price by email (unsubscribe at any time). More in the <a href="privacy.html#warteliste">privacy policy</a>.' },
       vollTitel: 'All test angler spots are taken – thank you!', vollText: 'Missed it? Secure the founder price now.', frei: 'Only {n} spots left',
       email: 'Your email address', vorname: 'First name (optional)', klein: 'You will receive an email to confirm. Only confirmed addresses count.', bedingungen: 'Founder price terms', preise: 'Free & Pro compared',
     },
@@ -462,7 +513,7 @@ ${p.punkte.map(([b, t]) => `                <li><b>${esc(b)}</b> <span>${esc(t)}
         <div class="aufruf">${st.knoepfe.map(([h, t], i) => `<a class="knopf${i ? ' rand' : ''}" href="${h}">${esc(t)}</a>`).join('')}</div>
         <ul class="eckdaten">${st.eckdaten.map(([z, t]) => `<li><b>${z}</b>${esc(t)}</li>`).join('')}</ul>
       </div>
-      <div class="bild"><img src="${w}logo-512.png" alt="PikeD" width="320" height="320"></div>
+      <div class="bild"><div class="handy held-handy"><img src="${w}bilder/heute.jpg" alt="PikeD – Heute" width="450" height="976"></div></div>
     </section>
 
     <section id="geheim" class="band">
@@ -514,7 +565,7 @@ ${phasen}
 ${['test', 'gruender']
   .map((art) => {
     const m = st.mitmachen[art];
-    return `          <form class="liste mitmachen" data-liste="${art}" data-sprache="${s.lang}" novalidate${art === 'gruender' ? ' hidden' : ''}>
+    return `          <form class="liste mitmachen" data-liste="${art}" data-sprache="${s.lang}" novalidate${art === 'gruender' ? ` data-titel-vorn="${esc(m.titelVorn)}"` : ''}>
             <h3>${esc(m.titel)}</h3>${art === 'test' ? '\n            <p class="frei" hidden></p>' : ''}
             <ul>${m.punkte.map((pk) => `<li><span>✓ ${esc(pk)}</span></li>`).join('')}</ul>
             <label>${esc(st.mitmachen.email)}<input type="email" name="email" autocomplete="email" required></label>
@@ -615,7 +666,7 @@ for (const k of ['de', 'en']) {
   aktuelleSeite = 'datenschutz';
   schreiben(
     ord + s.seiten.datenschutz,
-    rahmen(s, `${s.titelDatenschutz} – PikeD`, s.titelDatenschutz, textSeite(s, s.titelDatenschutz, [...r.datenschutz, s.warteliste, s.dieseWebseite], r.stand)),
+    rahmen(s, `${s.titelDatenschutz} – PikeD`, s.titelDatenschutz, textSeite(s, s.titelDatenschutz, [...r.datenschutz, s.warteliste, s.testflight, s.assistent, s.zaehler, s.dieseWebseite], r.stand)),
   );
 
   aktuelleSeite = 'bedingungen';
@@ -820,3 +871,54 @@ schreiben(
   </script>`,
   ),
 );
+
+// ---------- Konto löschen (Link für die Stores) und Testplan für Testangler ----------
+const EXTRA_SEITEN = {
+  de: {
+    loeschen: { titel: 'PikeD-Konto und Daten löschen', absaetze: [
+      'Ein Konto ist bei PikeD freiwillig. Ohne Konto liegen alle Daten nur auf deinem Handy – löschst du die App, sind sie weg.',
+      'Konto löschen in der App: Mehr → Konto → „Konto löschen“. Dein Konto und alles, was daran hängt, wird sofort von unserem Server gelöscht: Profil, Cloud-Sicherungen mit Fotos, in Crews Geteiltes, Gründer-Verbindung und Push-Anmeldung. Bei „Mit Apple anmelden“ geben wir die Anmeldung auch bei Apple zurück. Auf deinem Handy bleibt alles erhalten.',
+      'Kein Zugriff mehr auf die App? Schreib an info@piked.app mit der E-Mail-Adresse deines Kontos – wir löschen es innerhalb von 30 Tagen und bestätigen es dir. Ein laufendes Abo kündigst du in den Einstellungen deines iPhones (dein Name → Abonnements).',
+      'Warteliste oder Testangler verlassen: über den Abmelde-Link in jeder Mail von uns oder an info@piked.app.',
+    ] },
+    testplan: { titel: 'Testplan für Testangler', absaetze: [
+      'Schön, dass du PikeD testest! So hilfst du uns am meisten:',
+      '1. Einrichten: PikeD über TestFlight installieren, die Einführung durchgehen, Bundesland und Heimatland prüfen.',
+      '2. Heute: Stimmen Gewässer, Wetter und Beißindex an deinem Wasser? Ist der Köder-Tipp für dich plausibel?',
+      '3. Tour: Beim nächsten Ausflug eine Tour starten, Handy sperren und am Ende die Strecke ansehen.',
+      '4. Fang eintragen: Foto, Art, Köder – geht das schnell genug mit nassen Händen?',
+      '5. Köderbox: ein paar Köder mit Farbe und Größe eintragen und nach ein paar Fängen die Statistik ansehen.',
+      '6. Wasser: an einem Fluss den Pegel und die Strömung prüfen, an einem See den Satelliten.',
+      '7. Pro testen: Mehr → Einstellungen → „Als kostenlos ansehen“ – passt, was kostenlos ist und was Pro?',
+      'Feedback, Fehler, Ideen: in der App unter Mehr → Feedback oder per TestFlight-Screenshot. Danke – Tight Lines!',
+    ] },
+  },
+  en: {
+    loeschen: { titel: 'Delete your PikeD account and data', absaetze: [
+      'An account is optional in PikeD. Without an account all data is only on your phone – if you delete the app, it is gone.',
+      'Delete your account in the app: More → Account → “Delete account”. Your account and everything linked to it is deleted from our server immediately: profile, cloud backups with photos, anything shared in crews, founder link and push registration. With “Sign in with Apple” we also revoke the sign-in at Apple. Everything on your phone stays.',
+      'No access to the app any more? Write to info@piked.app with your account’s email address – we delete it within 30 days and confirm it. You cancel a running subscription in your iPhone settings (your name → Subscriptions).',
+      'Leaving the waiting list or the test anglers: via the unsubscribe link in every email from us or at info@piked.app.',
+    ] },
+    testplan: { titel: 'Test plan for test anglers', absaetze: [
+      'Great that you are testing PikeD! This is how you help us most:',
+      '1. Setup: install PikeD via TestFlight, go through the intro, check state and home country.',
+      '2. Today: are water, weather and bite index right at your water? Does the lure tip make sense to you?',
+      '3. Trip: start a trip on your next outing, lock the phone and look at the route at the end.',
+      '4. Log a catch: photo, species, lure – is it fast enough with wet hands?',
+      '5. Lure box: add a few lures with colour and size and look at the statistics after a few catches.',
+      '6. Water: check gauge and current at a river, the satellite at a lake.',
+      '7. Test Pro: More → Settings → “View as free” – does the split between free and Pro feel right?',
+      'Feedback, bugs, ideas: in the app under More → Feedback or via a TestFlight screenshot. Thank you – tight lines!',
+    ] },
+  },
+};
+for (const k of ['de', 'en']) {
+  const s = SPRACHE[k];
+  const ord = k === 'de' ? '' : 'en/';
+  for (const art of ['loeschen', 'testplan']) {
+    const e = EXTRA_SEITEN[k][art];
+    aktuelleSeite = art;
+    schreiben(ord + s.seiten[art], rahmen(s, `${e.titel} – PikeD`, e.titel, textSeite(s, e.titel, [{ titel: '', absaetze: e.absaetze }], '').replace('    <h2></h2>\n', '')));
+  }
+}

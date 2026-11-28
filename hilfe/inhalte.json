@@ -1,0 +1,1790 @@
+{
+ "version": "2026-11-28",
+ "kontakt": "info@piked.app",
+ "hinweis": "Zentrale Hilfe-Texte für piked.app/hilfe (und später die App). Nur Einträge mit status \"ok\" werden angezeigt und vom Assistenten benutzt.",
+ "bereiche": [
+  {
+   "id": "karte",
+   "de": "Karte & Gewässer",
+   "en": "Map & waters"
+  },
+  {
+   "id": "wetter",
+   "de": "Wetter & Beißindex",
+   "en": "Weather & bite index"
+  },
+  {
+   "id": "wasser",
+   "de": "Wasser lesen",
+   "en": "Reading the water"
+  },
+  {
+   "id": "tour",
+   "de": "Touren",
+   "en": "Trips"
+  },
+  {
+   "id": "fang",
+   "de": "Fang & Schonzeiten",
+   "en": "Catch & closed seasons"
+  },
+  {
+   "id": "koeder",
+   "de": "Köder",
+   "en": "Lures"
+  },
+  {
+   "id": "fangbuch",
+   "de": "Fangbuch & Statistik",
+   "en": "Catch log & statistics"
+  },
+  {
+   "id": "planung",
+   "de": "Planen",
+   "en": "Planning"
+  },
+  {
+   "id": "crews",
+   "de": "Crews",
+   "en": "Crews"
+  },
+  {
+   "id": "nacht",
+   "de": "Rotlicht & Design",
+   "en": "Red light & design"
+  },
+  {
+   "id": "konto",
+   "de": "Konto & Daten",
+   "en": "Account & data"
+  }
+ ],
+ "themen": [
+  {
+   "id": "technik",
+   "de": "Aufbau & Technik",
+   "en": "How it works"
+  },
+  {
+   "id": "server",
+   "de": "Server & Speicherung",
+   "en": "Server & storage"
+  },
+  {
+   "id": "datenschutz",
+   "de": "Datenschutz",
+   "en": "Privacy"
+  },
+  {
+   "id": "statistik",
+   "de": "Statistik & Anonymität",
+   "en": "Statistics & anonymity"
+  },
+  {
+   "id": "abo",
+   "de": "Abo & Kosten",
+   "en": "Subscription & costs"
+  },
+  {
+   "id": "crews",
+   "de": "Crews",
+   "en": "Crews"
+  },
+  {
+   "id": "kritisch",
+   "de": "Kritische Fragen",
+   "en": "Tough questions"
+  }
+ ],
+ "kacheln": [
+  {
+   "id": "anleitung",
+   "ziel": "#/anleitung",
+   "icon": "buch",
+   "de": {
+    "titel": "Anleitung",
+    "text": "PikeD von A bis Z"
+   },
+   "en": {
+    "titel": "Guide",
+    "text": "PikeD from A to Z"
+   }
+  },
+  {
+   "id": "pro",
+   "ziel": "#/pro",
+   "icon": "stern",
+   "de": {
+    "titel": "Kostenlos & Pro",
+    "text": "Was ist frei, was kann Pro?"
+   },
+   "en": {
+    "titel": "Free & Pro",
+    "text": "What’s free, what does Pro add?"
+   }
+  },
+  {
+   "id": "datenschutz",
+   "ziel": "#/faq/datenschutz",
+   "icon": "schloss",
+   "de": {
+    "titel": "Datenschutz einfach erklärt",
+    "text": "Was privat bleibt"
+   },
+   "en": {
+    "titel": "Privacy made simple",
+    "text": "What stays private"
+   }
+  },
+  {
+   "id": "server",
+   "ziel": "#/faq/server",
+   "icon": "wolke",
+   "de": {
+    "titel": "Server & Speicherung",
+    "text": "Wo deine Daten liegen"
+   },
+   "en": {
+    "titel": "Server & storage",
+    "text": "Where your data is"
+   }
+  },
+  {
+   "id": "crews",
+   "ziel": "#/faq/crews",
+   "icon": "crew",
+   "de": {
+    "titel": "Crews",
+    "text": "Fänge mit Kumpels teilen"
+   },
+   "en": {
+    "titel": "Crews",
+    "text": "Share catches with mates"
+   }
+  },
+  {
+   "id": "abo",
+   "ziel": "#/faq/abo",
+   "icon": "karte",
+   "de": {
+    "titel": "Abo & Gründerpreis",
+    "text": "Preise, Testphase, Kündigen"
+   },
+   "en": {
+    "titel": "Subscription & founder price",
+    "text": "Prices, test phase, cancelling"
+   }
+  }
+ ],
+ "startFaq": [
+  "spots-geschuetzt",
+  "daten-wo",
+  "preis",
+  "offline",
+  "konto-loeschen"
+ ],
+ "anleitung": [
+  {
+   "id": "karte",
+   "bereich": "karte",
+   "status": "ok",
+   "de": {
+    "titel": "Karte & Gewässer finden",
+    "was": "Die Karte zeigt Seen, Flüsse und Kanäle aus OpenStreetMap, wahlweise als Satellitenbild. In 13 Ländern sind die Gewässer fest in der App und auch ohne Netz da.",
+    "schritte": [
+     "Tippe unten auf „Karte“.",
+     "Mit dem Standort-Knopf springst du zu dir.",
+     "Oben im Suchfeld findest du Gewässer und Orte – „Suchen“ auf der Tastatur sucht Orte weltweit.",
+     "Mit dem Karten-Knopf schaltest du zwischen Karte und Satellit um.",
+     "Tippe aufs Wasser – unten erscheint das Gewässer mit Name und Infos."
+    ],
+    "tipp": "Deine Fänge mit Ort erscheinen als Fisch-Punkte auf der Karte – nur für dich sichtbar."
+   },
+   "en": {
+    "titel": "Map & finding waters",
+    "was": "The map shows lakes, rivers and canals from OpenStreetMap, optionally as a satellite image. In 13 countries the waters are built into the app and work offline.",
+    "schritte": [
+     "Tap “Map” at the bottom.",
+     "The location button takes you to where you are.",
+     "Use the search field at the top to find waters and places – “Search” on the keyboard finds places worldwide.",
+     "The map button switches between map and satellite.",
+     "Tap the water – the water card appears at the bottom."
+    ],
+    "tipp": "Your catches with a location appear as fish dots on the map – visible only to you."
+   }
+  },
+  {
+   "id": "gewaesser-details",
+   "bereich": "karte",
+   "status": "ok",
+   "de": {
+    "titel": "Gewässer merken, Fotos, Hinfahren",
+    "was": "Tippst du ein Gewässer an, kannst du es dir merken (Hecht-Pin), Fotos dazu ablegen, dich hinnavigieren lassen oder das Wetter dort ansehen.",
+    "schritte": [
+     "Gewässer auf der Karte antippen.",
+     "„Merken“ setzt einen Hecht-Pin.",
+     "Das Bilder-Symbol öffnet deine Fotos vom Gewässer.",
+     "„Hinfahren“ öffnet Apple Karten oder Google Maps.",
+     "„Wetter“ zeigt den Heute-Tab für dieses Gewässer."
+    ],
+    "tipp": "Gewässer ohne Namen kannst du mit dem Stift selbst benennen."
+   },
+   "en": {
+    "titel": "Saving waters, photos, directions",
+    "was": "When you tap a water you can save it (pike pin), keep photos of it, get directions or see the weather there.",
+    "schritte": [
+     "Tap a water on the map.",
+     "“Save” sets a pike pin.",
+     "The picture icon opens your photos of the water.",
+     "“Directions” opens Apple Maps or Google Maps.",
+     "“Weather” shows the Today tab for this water."
+    ],
+    "tipp": "You can name waters without a name yourself with the pencil."
+   }
+  },
+  {
+   "id": "gewaesser-eintragen",
+   "bereich": "karte",
+   "status": "ok",
+   "de": {
+    "titel": "Gewässer selbst eintragen",
+    "was": "Fehlt ein Gewässer, trägst du es selbst ein – mit Name, Art und Größe.",
+    "schritte": [
+     "Lange auf die Karte drücken.",
+     "Name, Art und Größe wählen.",
+     "Speichern – das Gewässer bekommt sofort einen Pin."
+    ],
+    "tipp": "Eigene Gewässer siehst nur du."
+   },
+   "en": {
+    "titel": "Adding a water yourself",
+    "was": "If a water is missing, add it yourself – with name, type and size.",
+    "schritte": [
+     "Press and hold on the map.",
+     "Choose name, type and size.",
+     "Save – the water gets a pin right away."
+    ],
+    "tipp": "Your own waters are visible only to you."
+   }
+  },
+  {
+   "id": "spots",
+   "bereich": "karte",
+   "status": "ok",
+   "de": {
+    "titel": "Spotbuch",
+    "was": "Im Spotbuch merkst du dir deine Stellen: Kante, Krautfeld, Tiefe, Notiz. Fänge in der Nähe werden dem Spot automatisch zugeordnet.",
+    "schritte": [
+     "Mehr → Spotbuch öffnen.",
+     "„Neuer Spot“ antippen und den Ort auf der Karte wählen.",
+     "Merkmale wie Kante oder Kraut antippen, Tiefe und Notiz eintragen."
+    ],
+    "tipp": "Spots verlassen dein Handy nie – auch nicht in der Crew."
+   },
+   "en": {
+    "titel": "Spot book",
+    "was": "In the spot book you save your places: drop-off, weed bed, depth, notes. Catches nearby are linked to the spot automatically.",
+    "schritte": [
+     "Open More → Spot book.",
+     "Tap “New spot” and choose the place on the map.",
+     "Tap features like drop-off or weed, add depth and a note."
+    ],
+    "tipp": "Spots never leave your phone – not even in your crew."
+   }
+  },
+  {
+   "id": "heute",
+   "bereich": "wetter",
+   "status": "ok",
+   "de": {
+    "titel": "Heute: Wetter am Wasser",
+    "was": "Der Tab „Heute“ zeigt dir für das nächste Gewässer Wetter, Wind, Luftdruck, Beißindex, Köder-Tipp, Sonne und Mond.",
+    "schritte": [
+     "Tippe unten auf „Heute“.",
+     "Oben steht das nächste Gewässer – antippen, um ein anderes Gewässer oder einen Ort zu wählen.",
+     "Nach unten ziehen lädt das Wetter neu."
+    ],
+    "tipp": "Ohne Netz siehst du die letzte Vorhersage."
+   },
+   "en": {
+    "titel": "Today: weather at the water",
+    "was": "The Today tab shows weather, wind, pressure, bite index, lure tip, sun and moon for the nearest water.",
+    "schritte": [
+     "Tap “Today” at the bottom.",
+     "The nearest water is at the top – tap it to choose another water or place.",
+     "Pull down to reload the weather."
+    ],
+    "tipp": "Offline you see the last forecast."
+   }
+  },
+  {
+   "id": "beissindex",
+   "bereich": "wetter",
+   "status": "ok",
+   "de": {
+    "titel": "Beißindex je Fischart",
+    "was": "Der Beißindex schätzt von 0 bis 100, wie gut Hecht, Zander, Barsch oder Wels gerade beißen – aus Wassertemperatur, Tageszeit, Licht, Wind und Luftdruck. Mit PikeD Pro siehst du die beste Zeit, den Verlauf über 24 Stunden und die Gründe, und er lernt aus deinen Touren.",
+    "schritte": [
+     "Auf „Heute“ zur Karte „Beißindex“ scrollen.",
+     "Über „Arten“ wählst du deine Fischarten.",
+     "Eine Art antippen zeigt die Gründe (Pro).",
+     "Das i-Symbol erklärt, wie der Index entsteht."
+    ],
+    "tipp": "Der Beißindex ist eine Schätzung – nimm ihn als Hinweis, nicht als Garantie."
+   },
+   "en": {
+    "titel": "Bite index per species",
+    "was": "The bite index estimates from 0 to 100 how well pike, zander, perch or catfish are biting – from water temperature, time of day, light, wind and air pressure. With PikeD Pro you see the best time, the 24-hour trend and the reasons, and it learns from your trips.",
+    "schritte": [
+     "Scroll to the “Bite index” card on Today.",
+     "Choose your species via “Species”.",
+     "Tap a species to see the reasons (Pro).",
+     "The i icon explains how the index works."
+    ],
+    "tipp": "The bite index is an estimate – a hint, not a guarantee."
+   }
+  },
+  {
+   "id": "wetter",
+   "bereich": "wetter",
+   "status": "ok",
+   "de": {
+    "titel": "Luftdruck, Wind und Vorhersage",
+    "was": "Luftdruck mit Kurve und Änderung, Wind mit Richtung, die nächsten 24 Stunden und eine Tages-Vorschau. Kostenlos 7 Tage und Luftdruck 24 Stunden, mit Pro 14 Tage und 3 Tage.",
+    "schritte": [
+     "Auf „Heute“ nach unten scrollen.",
+     "Die Tages-Vorschau antippen, um sie aufzuklappen."
+    ],
+    "tipp": "Unter Mehr → Benachrichtigungen warnt PikeD vor Gewitter und Sturm."
+   },
+   "en": {
+    "titel": "Pressure, wind and forecast",
+    "was": "Air pressure with curve and change, wind with direction, the next 24 hours and a daily forecast. Free: 7 days and 24-hour pressure; with Pro 14 days and 3 days.",
+    "schritte": [
+     "Scroll down on Today.",
+     "Tap the daily forecast to expand it."
+    ],
+    "tipp": "Under More → Notifications PikeD warns you about thunderstorms and gales."
+   }
+  },
+  {
+   "id": "wasser",
+   "bereich": "wasser",
+   "status": "ok",
+   "de": {
+    "titel": "Pegel, Strömung und Hochwasser",
+    "was": "An großen Flüssen zeigt PikeD den Pegel, die Strömung im Vergleich zu sonst und an vielen Stellen eine geschätzte Fließgeschwindigkeit. Die Hochwasser-Lage siehst du immer, die übrigen Wasser-Daten mit PikeD Pro.",
+    "schritte": [
+     "„Heute“ an einem Fluss öffnen.",
+     "Zur Karte „Pegel“ scrollen.",
+     "Der Link führt zur offiziellen Pegelseite."
+    ],
+    "tipp": "Bei Hochwasser: Sicherheit geht vor."
+   },
+   "en": {
+    "titel": "Gauge, current and floods",
+    "was": "On big rivers PikeD shows the gauge, the current compared with usual and in many places an estimated flow speed. You always see the flood situation; the other water data come with PikeD Pro.",
+    "schritte": [
+     "Open Today at a river.",
+     "Scroll to the “Gauge” card.",
+     "The link leads to the official gauge page."
+    ],
+    "tipp": "In a flood: safety first."
+   }
+  },
+  {
+   "id": "satellit",
+   "bereich": "wasser",
+   "status": "ok",
+   "de": {
+    "titel": "Wasser vom Satelliten",
+    "was": "An Seen ab etwa 3 Hektar zeigt PikeD aus Sentinel-2-Satellitenbildern, ob das Wasser klar, angetrübt oder trüb ist, und warnt vor möglichen Algen (PikeD Pro).",
+    "schritte": [
+     "„Heute“ an einem See öffnen.",
+     "Zur Karte „Wasser vom Satelliten“ scrollen.",
+     "Beim ersten Mal kann es bis zu einer Minute dauern."
+    ],
+    "tipp": "Satellitenbilder gibt es nur bei wolkenfreiem Himmel – manchmal sind sie ein paar Tage alt."
+   },
+   "en": {
+    "titel": "Water from satellite",
+    "was": "On lakes from about 3 hectares PikeD shows from Sentinel-2 satellite images whether the water is clear, slightly murky or murky, and warns about possible algae (PikeD Pro).",
+    "schritte": [
+     "Open Today at a lake.",
+     "Scroll to the “Water from satellite” card.",
+     "The first time it can take up to a minute."
+    ],
+    "tipp": "Satellite images only exist on cloud-free days – sometimes they are a few days old."
+   }
+  },
+  {
+   "id": "wassertemperatur",
+   "bereich": "wasser",
+   "status": "ok",
+   "de": {
+    "titel": "Wassertemperatur messen",
+    "was": "PikeD schätzt die Wassertemperatur. Misst du selbst nach, wird die Schätzung für dein Gewässer genauer.",
+    "schritte": [
+     "Am Wasser (oder während einer Tour) auf „Heute“ bei Wassertemperatur „Gemessen eintragen“ tippen.",
+     "Mit − und + die gemessene Temperatur einstellen und speichern."
+    ],
+    "tipp": "Eine eigene Messung gilt 12 Stunden."
+   },
+   "en": {
+    "titel": "Measuring water temperature",
+    "was": "PikeD estimates the water temperature. If you measure it yourself, the estimate for your water gets more accurate.",
+    "schritte": [
+     "At the water (or during a trip) tap “Enter measurement” at water temperature on Today.",
+     "Set the measured temperature with − and + and save."
+    ],
+    "tipp": "Your own measurement counts for 12 hours."
+   }
+  },
+  {
+   "id": "tour",
+   "bereich": "tour",
+   "status": "ok",
+   "de": {
+    "titel": "Tour mit Strecke",
+    "was": "Starte eine Tour, und PikeD zeichnet deinen Weg am Ufer auf. Fänge während der Tour landen automatisch an der richtigen Stelle.",
+    "schritte": [
+     "Auf „Heute“ „Tour starten“ antippen.",
+     "Standort „Immer“ erlauben, damit auch bei gesperrtem Bildschirm aufgezeichnet wird.",
+     "Am Ende „Tour beenden“ – die Tour steht im Fangbuch unter „Touren“."
+    ],
+    "tipp": "Nach 5 Stunden erinnert PikeD dich, nach 12 Stunden beendet es eine vergessene Tour selbst."
+   },
+   "en": {
+    "titel": "Trip with route",
+    "was": "Start a trip and PikeD records your way along the bank. Catches during the trip land in the right place automatically.",
+    "schritte": [
+     "Tap “Start trip” on Today.",
+     "Allow location “Always” so it also records with the screen locked.",
+     "At the end tap “End trip” – the trip is in the catch log under “Trips”."
+    ],
+    "tipp": "After 5 hours PikeD reminds you, after 12 hours it ends a forgotten trip itself."
+   }
+  },
+  {
+   "id": "tour-nachtragen",
+   "bereich": "tour",
+   "status": "ok",
+   "de": {
+    "titel": "Tour nachtragen",
+    "was": "Hast du vergessen, die Tour zu starten? Trag sie nachträglich ein – Fänge im Zeitraum werden zugeordnet.",
+    "schritte": [
+     "Fangbuch → Touren → „Tour nachtragen“.",
+     "Start, Ende und Gewässer wählen und speichern."
+    ],
+    "tipp": "Auch eine laufende Tour kannst du so bearbeiten."
+   },
+   "en": {
+    "titel": "Adding a trip later",
+    "was": "Forgot to start the trip? Add it afterwards – catches in that time are linked.",
+    "schritte": [
+     "Catch log → Trips → “Add trip”.",
+     "Choose start, end and water and save."
+    ],
+    "tipp": "You can also edit a running trip this way."
+   }
+  },
+  {
+   "id": "fang-eintragen",
+   "bereich": "fang",
+   "status": "ok",
+   "de": {
+    "titel": "Fang eintragen",
+    "was": "Foto, Art, Köder – fertig. Zeit, Ort, Gewässer, Wetter und Wassertemperatur speichert PikeD von selbst.",
+    "schritte": [
+     "Fangbuch → „Fang eintragen“.",
+     "Foto mit der Kamera oder aus deinen Fotos.",
+     "Fischart und Köder antippen, Länge und Gewicht eintragen.",
+     "Speichern."
+    ],
+    "tipp": "Ist ein Fisch geschont oder zu klein, warnt PikeD dich – nach den Regeln deines Bundeslandes."
+   },
+   "en": {
+    "titel": "Logging a catch",
+    "was": "Photo, species, lure – done. PikeD saves time, place, water, weather and water temperature by itself.",
+    "schritte": [
+     "Catch log → “Log catch”.",
+     "Photo with the camera or from your photos.",
+     "Tap species and lure, enter length and weight.",
+     "Save."
+    ],
+    "tipp": "If a fish is protected or too small, PikeD warns you – according to the rules of your German state."
+   }
+  },
+  {
+   "id": "selbstausloeser",
+   "bereich": "fang",
+   "status": "ok",
+   "de": {
+    "titel": "Fangfoto mit Selbstauslöser",
+    "was": "Allein am Wasser? Der Selbstauslöser zählt 3, 5 oder 10 Sekunden mit Piepton und macht dann 5 Fotos – du suchst dir das beste aus (PikeD Pro).",
+    "schritte": [
+     "In „Fang eintragen“ auf „Kamera“ tippen.",
+     "3, 5 oder 10 Sekunden wählen.",
+     "Auslösen und das beste Foto auswählen."
+    ],
+    "tipp": "Das Handy piept auch, wenn es auf lautlos steht."
+   },
+   "en": {
+    "titel": "Catch photo with self-timer",
+    "was": "Alone at the water? The self-timer counts 3, 5 or 10 seconds with a beep and then takes 5 photos – you pick the best one (PikeD Pro).",
+    "schritte": [
+     "Tap “Camera” in “Log catch”.",
+     "Choose 3, 5 or 10 seconds.",
+     "Release and pick the best photo."
+    ],
+    "tipp": "The phone beeps even on silent."
+   }
+  },
+  {
+   "id": "foto-teilen",
+   "bereich": "fang",
+   "status": "ok",
+   "de": {
+    "titel": "Fang als Bild teilen",
+    "was": "Teile deinen Fang als schönes Bild mit PikeD-Wasserzeichen – ohne GPS-Daten im Bild.",
+    "schritte": [
+     "Fang im Fangbuch öffnen.",
+     "„Als Bild teilen“ antippen."
+    ],
+    "tipp": "Mit PikeD Pro kannst du das Wasserzeichen abschalten."
+   },
+   "en": {
+    "titel": "Sharing a catch as a picture",
+    "was": "Share your catch as a nice picture with a PikeD watermark – without GPS data in the image.",
+    "schritte": [
+     "Open the catch in the catch log.",
+     "Tap “Share as picture”."
+    ],
+    "tipp": "With PikeD Pro you can turn off the watermark."
+   }
+  },
+  {
+   "id": "koederbox",
+   "bereich": "koeder",
+   "status": "ok",
+   "de": {
+    "titel": "Köderbox",
+    "was": "Deine Köder mit Foto, Art, Farbe, Länge und Gewicht. Kostenlos bis 20 Köder, mit PikeD Pro unbegrenzt.",
+    "schritte": [
+     "Tab „Köderbox“ → „Köder hinzufügen“.",
+     "Name, Art, Farbe, Länge, Gewicht und Foto eintragen.",
+     "Antippen zum Bearbeiten, lange drücken zum Löschen."
+    ],
+    "tipp": "Trägst du Fänge mit Köder ein, zeigt die Statistik, welche Farbe und Größe bei dir fängt (Pro)."
+   },
+   "en": {
+    "titel": "Lure box",
+    "was": "Your lures with photo, type, colour, length and weight. Free up to 20 lures, unlimited with PikeD Pro.",
+    "schritte": [
+     "Tab “Lure box” → “Add lure”.",
+     "Enter name, type, colour, length, weight and photo.",
+     "Tap to edit, press and hold to delete."
+    ],
+    "tipp": "If you log catches with a lure, the statistics show which colour and size catches for you (Pro)."
+   }
+  },
+  {
+   "id": "koeder-tipp",
+   "bereich": "koeder",
+   "status": "ok",
+   "de": {
+    "titel": "Köder-Tipp",
+    "was": "Der Köder-Tipp schlägt aus Wassertemperatur, Trübung, Licht und Strömung die passende Köderart vor. Mit PikeD Pro dazu Farbe, Größe, Führung und passende Köder aus deiner Box.",
+    "schritte": [
+     "Oben in der Köderbox (oder kurz auf „Heute“).",
+     "Fischart wählen.",
+     "Bei „Wie ist das Wasser?“ die Trübung anpassen, wenn du sie besser weißt."
+    ],
+    "tipp": "Der Tipp ist eine Faustregel aus der Praxis – dein eigener Erfolg zählt mehr."
+   },
+   "en": {
+    "titel": "Lure tip",
+    "was": "The lure tip suggests the right lure type from water temperature, clarity, light and current. With PikeD Pro also colour, size, retrieve and matching lures from your box.",
+    "schritte": [
+     "At the top of the lure box (or short on Today).",
+     "Choose the species.",
+     "Adjust the clarity under “How is the water?” if you know better."
+    ],
+    "tipp": "The tip is a rule of thumb from practice – your own success counts more."
+   }
+  },
+  {
+   "id": "lexikon",
+   "bereich": "koeder",
+   "status": "ok",
+   "de": {
+    "titel": "Köder-Lexikon",
+    "was": "18 Köderarten von Gummifisch bis Jerkbait – mit Einsatz, Führung und Tipps. Eigene Arten kannst du anlegen.",
+    "schritte": [
+     "Köderbox → Buch-Symbol.",
+     "Eine Art antippen für Details.",
+     "„Eigene Art“ für eigene Köderarten."
+    ],
+    "tipp": "Auf Hecht immer mit Stahlvorfach fischen."
+   },
+   "en": {
+    "titel": "Lure guide",
+    "was": "18 lure types from soft bait to jerkbait – with use, retrieve and tips. You can add your own types.",
+    "schritte": [
+     "Lure box → book icon.",
+     "Tap a type for details.",
+     "“Own type” for your own lure types."
+    ],
+    "tipp": "Always use a steel leader for pike."
+   }
+  },
+  {
+   "id": "fangbuch",
+   "bereich": "fangbuch",
+   "status": "ok",
+   "de": {
+    "titel": "Fangbuch",
+    "was": "Alle Fänge nach Monaten, mit Filter nach Jahr, Gewässer und Art. Kostenlos siehst du alle Fänge, Details der letzten 30 Tage; mit PikeD Pro alle Details.",
+    "schritte": [
+     "Tab „Fangbuch“.",
+     "Oben zwischen Fänge, Touren, Statistik und Crew wechseln.",
+     "Einen Fang antippen für Foto, Wetter und Details."
+    ],
+    "tipp": "Lange drücken löscht einen Fang."
+   },
+   "en": {
+    "titel": "Catch log",
+    "was": "All catches by month, with filters for year, water and species. Free: all catches, details of the last 30 days; with PikeD Pro all details.",
+    "schritte": [
+     "Tab “Catch log”.",
+     "Switch between Catches, Trips, Statistics and Crew at the top.",
+     "Tap a catch for photo, weather and details."
+    ],
+    "tipp": "Press and hold to delete a catch."
+   }
+  },
+  {
+   "id": "statistik",
+   "bereich": "fangbuch",
+   "status": "ok",
+   "de": {
+    "titel": "Statistik und Jahresrückblick",
+    "was": "Rekorde, Fänge je Art und „Was fängt gerade?“ sind kostenlos. Mit PikeD Pro die ausführliche Statistik: Köder, Farbe, Größe, Uhrzeit, Luftdruck, Wassertemperatur, Spots und Gewässer. Der Jahresrückblick ist dein Raubfischjahr als Bild.",
+    "schritte": [
+     "Fangbuch → Statistik.",
+     "✨ öffnet den Jahresrückblick zum Teilen."
+    ],
+    "tipp": "Der Jahresrückblick zeigt keine Orte."
+   },
+   "en": {
+    "titel": "Statistics and year in review",
+    "was": "Records, catches per species and “What is catching now?” are free. With PikeD Pro the detailed statistics: lure, colour, size, time, pressure, water temperature, spots and waters. The year in review is your predator year as a picture.",
+    "schritte": [
+     "Catch log → Statistics.",
+     "✨ opens the year in review to share."
+    ],
+    "tipp": "The year in review shows no places."
+   }
+  },
+  {
+   "id": "schonzeiten",
+   "bereich": "fang",
+   "status": "ok",
+   "de": {
+    "titel": "Schonzeiten und Mindestmaße",
+    "was": "Für alle 16 Bundesländer, nach den Verordnungen. Du kannst eigene Regeln für dein Gewässer eintragen.",
+    "schritte": [
+     "Mehr → Schonzeiten.",
+     "Dein Bundesland wählen (★).",
+     "Einen Fisch antippen, um eine eigene Regel einzutragen."
+    ],
+    "tipp": "Ohne Gewähr – es gelten dein Erlaubnisschein und die Gewässerordnung."
+   },
+   "en": {
+    "titel": "Closed seasons and minimum sizes",
+    "was": "For all 16 German states, according to the regulations. You can enter your own rules for your water.",
+    "schritte": [
+     "More → Closed seasons.",
+     "Choose your state (★).",
+     "Tap a fish to enter your own rule."
+    ],
+    "tipp": "No guarantee – your permit and the water rules apply."
+   }
+  },
+  {
+   "id": "planer",
+   "bereich": "planung",
+   "status": "ok",
+   "de": {
+    "titel": "Planer",
+    "was": "Plane Angeltage mit Wetter, Beißindex und Köder-Tipp für den Tag und einer Erinnerung am Abend vorher.",
+    "schritte": [
+     "Mehr → Planer → „Angeltag planen“.",
+     "Gewässer, Tag und Uhrzeit wählen."
+    ],
+    "tipp": "Kostenlos 1 geplanter Angeltag, mit Pro beliebig viele und Erinnerungen."
+   },
+   "en": {
+    "titel": "Planner",
+    "was": "Plan fishing days with weather, bite index and lure tip for the day and a reminder the evening before.",
+    "schritte": [
+     "More → Planner → “Plan fishing day”.",
+     "Choose water, day and time."
+    ],
+    "tipp": "Free: 1 planned fishing day; with Pro as many as you like plus reminders."
+   }
+  },
+  {
+   "id": "packliste",
+   "bereich": "planung",
+   "status": "ok",
+   "de": {
+    "titel": "Packliste",
+    "was": "Packliste zum Abhaken, mit eigenen Sachen und Vorlagen für Ufer oder Boot.",
+    "schritte": [
+     "Mehr → Packliste.",
+     "Sachen auswählen, dann beim Packen abhaken.",
+     "Als Vorlage speichern."
+    ],
+    "tipp": "Kostenlos 1 Vorlage, mit Pro mehrere."
+   },
+   "en": {
+    "titel": "Packing list",
+    "was": "Packing list to tick off, with your own items and templates for bank or boat.",
+    "schritte": [
+     "More → Packing list.",
+     "Select items, then tick them off while packing.",
+     "Save as template."
+    ],
+    "tipp": "Free: 1 template; with Pro several."
+   }
+  },
+  {
+   "id": "scheine",
+   "bereich": "planung",
+   "status": "ok",
+   "de": {
+    "titel": "Meine Scheine",
+    "was": "Fischereischein und Erlaubnisscheine mit Foto – für die Kontrolle am Wasser, mit Erinnerung vor Ablauf (Pro).",
+    "schritte": [
+     "Mehr → Meine Scheine → „Schein hinzufügen“.",
+     "Foto, Art, Nummer und „gültig bis“ eintragen."
+    ],
+    "tipp": "Das Foto öffnet sich groß für die Kontrolle."
+   },
+   "en": {
+    "titel": "My permits",
+    "was": "Fishing licence and permits with photo – for inspections at the water, with a reminder before they expire (Pro).",
+    "schritte": [
+     "More → My permits → “Add permit”.",
+     "Enter photo, type, number and “valid until”."
+    ],
+    "tipp": "The photo opens full screen for inspections."
+   }
+  },
+  {
+   "id": "crews",
+   "bereich": "crews",
+   "status": "ok",
+   "de": {
+    "titel": "Crews",
+    "was": "Geschlossene Gruppen mit bis zu 20 Anglern. Fänge teilen, Tight Lines geben, Angeltage zeigen. Beitreten ist kostenlos, eine Crew gründen geht mit PikeD Pro.",
+    "schritte": [
+     "Konto anlegen (Mehr → Konto).",
+     "Mehr → Meine Crews → gründen oder mit Code beitreten.",
+     "In der Fang-Ansicht „In Crew teilen“ – sofort, nach Tour-Ende oder 3, 7, 14 Tage später."
+    ],
+    "tipp": "Die Crew sieht nie deinen Spot und nie deinen Köder."
+   },
+   "en": {
+    "titel": "Crews",
+    "was": "Closed groups of up to 20 anglers. Share catches, give Tight Lines, show fishing days. Joining is free; starting a crew needs PikeD Pro.",
+    "schritte": [
+     "Create an account (More → Account).",
+     "More → My crews → start or join with a code.",
+     "In the catch view “Share in crew” – now, after the trip or 3, 7, 14 days later."
+    ],
+    "tipp": "The crew never sees your spot and never your lure."
+   }
+  },
+  {
+   "id": "rotlicht",
+   "bereich": "nacht",
+   "status": "ok",
+   "de": {
+    "titel": "Rotlicht und Design",
+    "was": "Rotlicht färbt die ganze App rot auf schwarz, damit du in der Dämmerung nicht geblendet wirst. Dazu Dunkel, Hell oder wie das Handy.",
+    "schritte": [
+     "Mehr → Einstellungen → Rotlicht: aus, nachts automatisch oder immer.",
+     "Design: Dunkel, Hell oder wie Handy."
+    ],
+    "tipp": "Nachts automatisch schaltet zur Dämmerung um."
+   },
+   "en": {
+    "titel": "Red light and design",
+    "was": "Red light turns the whole app red on black so you are not dazzled at dusk. Plus dark, light or like the phone.",
+    "schritte": [
+     "More → Settings → Red light: off, automatic at night or always.",
+     "Design: dark, light or like the phone."
+    ],
+    "tipp": "Automatic at night switches at dusk."
+   }
+  },
+  {
+   "id": "konto",
+   "bereich": "konto",
+   "status": "ok",
+   "de": {
+    "titel": "Konto",
+    "was": "Ein Konto ist freiwillig – nur für Cloud-Sicherung und Crews. Anmelden mit Apple, Google oder einem Code per E-Mail.",
+    "schritte": [
+     "Mehr → Konto.",
+     "Anmelden und einen Spitznamen wählen.",
+     "Konto löschen geht unten auf derselben Seite."
+    ],
+    "tipp": "Ohne Konto funktioniert PikeD ganz normal – alles bleibt auf deinem Handy."
+   },
+   "en": {
+    "titel": "Account",
+    "was": "An account is optional – only for cloud backup and crews. Sign in with Apple, Google or a code by email.",
+    "schritte": [
+     "More → Account.",
+     "Sign in and choose a nickname.",
+     "Delete account is at the bottom of the same page."
+    ],
+    "tipp": "Without an account PikeD works normally – everything stays on your phone."
+   }
+  },
+  {
+   "id": "sicherung",
+   "bereich": "konto",
+   "status": "ok",
+   "de": {
+    "titel": "Datensicherung",
+    "was": "Automatische Cloud-Sicherung mit Fotos (PikeD Pro, mit Konto) oder jederzeit eine Sicherung als Datei.",
+    "schritte": [
+     "Mehr → Datensicherung.",
+     "„Jetzt sichern“ oder „Sicherung als Datei“.",
+     "Auf dem neuen Handy: „Sicherung laden“."
+    ],
+    "tipp": "Wiederherstellen geht immer – auch ohne Pro."
+   },
+   "en": {
+    "titel": "Backup",
+    "was": "Automatic cloud backup with photos (PikeD Pro, with account) or a backup as a file at any time.",
+    "schritte": [
+     "More → Backup.",
+     "“Back up now” or “Backup as file”.",
+     "On the new phone: “Load backup”."
+    ],
+    "tipp": "Restoring always works – even without Pro."
+   }
+  },
+  {
+   "id": "einstellungen",
+   "bereich": "konto",
+   "status": "ok",
+   "de": {
+    "titel": "Einstellungen und Heimatland",
+    "was": "Sprache (10 Sprachen), Einheiten (cm/Zoll, kg/lb, °C/°F), Design, Rotlicht und dein Heimatland. Gewässer im Heimatland sind kostenlos, alle 13 Länder mit PikeD Pro.",
+    "schritte": [
+     "Mehr → Einstellungen.",
+     "Das Heimatland kannst du einmal ändern."
+    ],
+    "tipp": "In der Testphase kannst du PikeD „als kostenlos ansehen“."
+   },
+   "en": {
+    "titel": "Settings and home country",
+    "was": "Language (10 languages), units (cm/in, kg/lb, °C/°F), design, red light and your home country. Waters in your home country are free, all 13 countries with PikeD Pro.",
+    "schritte": [
+     "More → Settings.",
+     "You can change the home country once."
+    ],
+    "tipp": "During the test phase you can “view as free”."
+   }
+  }
+ ],
+ "vergleich": {
+  "status": "ok",
+  "preise": {
+   "de": "PikeD Pro: 49,99 € im Jahr (4,17 € im Monat) oder 5,99 € im Monat, jeweils 1 Monat gratis. Bis zum Start am 01.05.2027 ist für alle Tester alles frei.",
+   "en": "PikeD Pro: €49.99 per year (€4.17 a month) or €5.99 per month, each with 1 month free. Until the launch on 1 May 2027 everything is free for all testers."
+  },
+  "gruppen": [
+   {
+    "de": "Karte & Wetter",
+    "en": "Map & weather",
+    "zeilen": [
+     {
+      "status": "ok",
+      "de": {
+       "funktion": "Karte mit Gewässern im Heimatland",
+       "frei": "✓",
+       "pro": "✓"
+      },
+      "en": {
+       "funktion": "Map with waters in your home country",
+       "frei": "✓",
+       "pro": "✓"
+      }
+     },
+     {
+      "status": "ok",
+      "de": {
+       "funktion": "Gewässer in allen 13 Ländern",
+       "frei": "–",
+       "pro": "✓"
+      },
+      "en": {
+       "funktion": "Waters in all 13 countries",
+       "frei": "–",
+       "pro": "✓"
+      }
+     },
+     {
+      "status": "ok",
+      "de": {
+       "funktion": "Wetter-Vorschau",
+       "frei": "7 Tage",
+       "pro": "14 Tage"
+      },
+      "en": {
+       "funktion": "Weather forecast",
+       "frei": "7 days",
+       "pro": "14 days"
+      }
+     },
+     {
+      "status": "ok",
+      "de": {
+       "funktion": "Luftdruck-Kurve",
+       "frei": "24 Stunden",
+       "pro": "3 Tage"
+      },
+      "en": {
+       "funktion": "Pressure curve",
+       "frei": "24 hours",
+       "pro": "3 days"
+      }
+     },
+     {
+      "status": "ok",
+      "de": {
+       "funktion": "Beißindex",
+       "frei": "Wert für jetzt",
+       "pro": "beste Zeit, Verlauf, Gründe, lernt"
+      },
+      "en": {
+       "funktion": "Bite index",
+       "frei": "value for now",
+       "pro": "best time, trend, reasons, learns"
+      }
+     }
+    ]
+   },
+   {
+    "de": "Wasser & Köder",
+    "en": "Water & lures",
+    "zeilen": [
+     {
+      "status": "ok",
+      "de": {
+       "funktion": "Hochwasser-Lage",
+       "frei": "✓",
+       "pro": "✓"
+      },
+      "en": {
+       "funktion": "Flood situation",
+       "frei": "✓",
+       "pro": "✓"
+      }
+     },
+     {
+      "status": "ok",
+      "de": {
+       "funktion": "Wasserstand, Strömung, Wassertemperatur, Satellit",
+       "frei": "–",
+       "pro": "✓"
+      },
+      "en": {
+       "funktion": "Water level, current, water temperature, satellite",
+       "frei": "–",
+       "pro": "✓"
+      }
+     },
+     {
+      "status": "ok",
+      "de": {
+       "funktion": "Köder-Tipp",
+       "frei": "Köderart",
+       "pro": "+ Farbe, Größe, Köder aus deiner Box"
+      },
+      "en": {
+       "funktion": "Lure tip",
+       "frei": "lure type",
+       "pro": "+ colour, size, lures from your box"
+      }
+     },
+     {
+      "status": "ok",
+      "de": {
+       "funktion": "Köderbox",
+       "frei": "20 Köder",
+       "pro": "unbegrenzt"
+      },
+      "en": {
+       "funktion": "Lure box",
+       "frei": "20 lures",
+       "pro": "unlimited"
+      }
+     }
+    ]
+   },
+   {
+    "de": "Fang & Touren",
+    "en": "Catches & trips",
+    "zeilen": [
+     {
+      "status": "ok",
+      "de": {
+       "funktion": "Fänge eintragen, Schonzeit-Warnung",
+       "frei": "✓",
+       "pro": "✓"
+      },
+      "en": {
+       "funktion": "Logging catches, closed-season warning",
+       "frei": "✓",
+       "pro": "✓"
+      }
+     },
+     {
+      "status": "ok",
+      "de": {
+       "funktion": "Touren mit Strecke",
+       "frei": "letzte 30 Tage",
+       "pro": "alle"
+      },
+      "en": {
+       "funktion": "Trips with route",
+       "frei": "last 30 days",
+       "pro": "all"
+      }
+     },
+     {
+      "status": "ok",
+      "de": {
+       "funktion": "Fangbuch-Details",
+       "frei": "30 Tage",
+       "pro": "alle"
+      },
+      "en": {
+       "funktion": "Catch log details",
+       "frei": "30 days",
+       "pro": "all"
+      }
+     },
+     {
+      "status": "ok",
+      "de": {
+       "funktion": "Ausführliche Statistik",
+       "frei": "–",
+       "pro": "✓"
+      },
+      "en": {
+       "funktion": "Detailed statistics",
+       "frei": "–",
+       "pro": "✓"
+      }
+     },
+     {
+      "status": "ok",
+      "de": {
+       "funktion": "Fangfoto mit Selbstauslöser, Foto-Schutz",
+       "frei": "–",
+       "pro": "✓"
+      },
+      "en": {
+       "funktion": "Catch photo with self-timer, photo protection",
+       "frei": "–",
+       "pro": "✓"
+      }
+     }
+    ]
+   },
+   {
+    "de": "Planen, Crews & Daten",
+    "en": "Planning, crews & data",
+    "zeilen": [
+     {
+      "status": "ok",
+      "de": {
+       "funktion": "Spots, Angeltage, Scheine",
+       "frei": "3 / 1 / 1",
+       "pro": "unbegrenzt + Erinnerungen"
+      },
+      "en": {
+       "funktion": "Spots, fishing days, permits",
+       "frei": "3 / 1 / 1",
+       "pro": "unlimited + reminders"
+      }
+     },
+     {
+      "status": "ok",
+      "de": {
+       "funktion": "Crews",
+       "frei": "beitreten, 3 Fänge im Monat",
+       "pro": "gründen, unbegrenzt"
+      },
+      "en": {
+       "funktion": "Crews",
+       "frei": "join, 3 catches a month",
+       "pro": "start, unlimited"
+      }
+     },
+     {
+      "status": "ok",
+      "de": {
+       "funktion": "Datensicherung",
+       "frei": "als Datei",
+       "pro": "+ automatische Cloud"
+      },
+      "en": {
+       "funktion": "Backup",
+       "frei": "as a file",
+       "pro": "+ automatic cloud"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "faq": [
+  {
+   "id": "was-ist-piked",
+   "thema": "technik",
+   "status": "ok",
+   "links": [
+    "heute",
+    "fang-eintragen"
+   ],
+   "de": {
+    "f": "Was ist PikeD?",
+    "a": "PikeD ist eine App für Raubfischangler – Hecht, Zander, Barsch und Wels. Am Wasser siehst du Wetter, Luftdruck, Beißindex, Pegel und einen Köder-Tipp, und Fänge trägst du in Sekunden ein. Zeit, Ort und Wetter speichert die App von selbst."
+   },
+   "en": {
+    "f": "What is PikeD?",
+    "a": "PikeD is an app for predator anglers – pike, zander, perch and catfish. At the water you see weather, pressure, bite index, gauges and a lure tip, and you log catches in seconds. The app saves time, place and weather automatically."
+   }
+  },
+  {
+   "id": "iphone-android",
+   "thema": "technik",
+   "status": "ok",
+   "links": [],
+   "de": {
+    "f": "Gibt es PikeD für Android?",
+    "a": "Zum Start gibt es PikeD für das iPhone. Android ist geplant."
+   },
+   "en": {
+    "f": "Is PikeD available for Android?",
+    "a": "At launch PikeD is available for iPhone. Android is planned."
+   }
+  },
+  {
+   "id": "wer-dahinter",
+   "thema": "technik",
+   "status": "ok",
+   "links": [],
+   "de": {
+    "f": "Wer steckt hinter PikeD?",
+    "a": "PikeD machen Davide und Kresimir aus Fellbach (workping GbR). Mit CarpD bauen sie auch die App fürs Karpfenangeln – PikeD ist ihre Schwester für Raubfischangler."
+   },
+   "en": {
+    "f": "Who is behind PikeD?",
+    "a": "PikeD is made by Davide and Kresimir from Fellbach, Germany (workping GbR). With CarpD they also build the app for carp fishing – PikeD is its sister for predator anglers."
+   }
+  },
+  {
+   "id": "andere-apps",
+   "thema": "technik",
+   "status": "ok",
+   "links": [
+    "beissindex",
+    "koeder-tipp"
+   ],
+   "de": {
+    "f": "Warum PikeD und nicht eine andere Angel-App?",
+    "a": "PikeD ist nur für Raubfisch gemacht: Beißindex je Art, Köder-Tipp aus Wasser und Licht, Pegel und Strömung, Wasser vom Satelliten und eine Köderbox, die mitdenkt. Deine Spots bleiben auf deinem Handy, es gibt keine Werbung und kein Tracking."
+   },
+   "en": {
+    "f": "Why PikeD and not another fishing app?",
+    "a": "PikeD is made just for predators: bite index per species, a lure tip from water and light, gauges and current, water from satellite and a lure box that thinks along. Your spots stay on your phone, there are no ads and no tracking."
+   }
+  },
+  {
+   "id": "wetter-quelle",
+   "thema": "technik",
+   "status": "ok",
+   "links": [],
+   "de": {
+    "f": "Woher kommt das Wetter?",
+    "a": "Das Wetter kommt von Open-Meteo, Pegel und Hochwasser von den Behörden (PEGELONLINE und den Hochwasserzentralen), die Satellitenbilder von Copernicus Sentinel-2."
+   },
+   "en": {
+    "f": "Where does the weather come from?",
+    "a": "Weather comes from Open-Meteo, gauges and floods from the authorities (PEGELONLINE and the German flood centres), satellite images from Copernicus Sentinel-2."
+   }
+  },
+  {
+   "id": "laender",
+   "thema": "technik",
+   "status": "ok",
+   "links": [
+    "karte",
+    "einstellungen"
+   ],
+   "de": {
+    "f": "In welchen Ländern gibt es Gewässer?",
+    "a": "Fest in der App sind die Gewässer von Deutschland, Österreich, der Schweiz, Frankreich, Italien, Kroatien, Slowenien, Tschechien, Polen, der Slowakei, Ungarn, Großbritannien und Irland. Dein Heimatland ist kostenlos, alle 13 Länder gibt es mit PikeD Pro. Anderswo lädt PikeD Gewässer aus OpenStreetMap nach."
+   },
+   "en": {
+    "f": "Which countries have waters?",
+    "a": "Built into the app are the waters of Germany, Austria, Switzerland, France, Italy, Croatia, Slovenia, Czechia, Poland, Slovakia, Hungary, Great Britain and Ireland. Your home country is free, all 13 countries come with PikeD Pro. Elsewhere PikeD loads waters from OpenStreetMap."
+   }
+  },
+  {
+   "id": "see-fehlt",
+   "thema": "technik",
+   "status": "ok",
+   "links": [
+    "gewaesser-eintragen"
+   ],
+   "de": {
+    "f": "Mein Gewässer fehlt – was tun?",
+    "a": "Trag es selbst ein: lange auf die Karte drücken, Name, Art und Größe wählen. Es bekommt sofort einen Pin und gilt auch für Wetter und Fänge."
+   },
+   "en": {
+    "f": "My water is missing – what can I do?",
+    "a": "Add it yourself: press and hold on the map, choose name, type and size. It gets a pin right away and works for weather and catches."
+   }
+  },
+  {
+   "id": "gewaesserregeln",
+   "thema": "technik",
+   "status": "ok",
+   "links": [
+    "schonzeiten"
+   ],
+   "de": {
+    "f": "Stimmen die Schonzeiten?",
+    "a": "Die Schonzeiten und Mindestmaße sind nach den Verordnungen aller 16 Bundesländer eingetragen – aber ohne Gewähr. Es gelten immer dein Erlaubnisschein und die Gewässerordnung. Eigene Regeln kannst du selbst eintragen."
+   },
+   "en": {
+    "f": "Are the closed seasons correct?",
+    "a": "Closed seasons and minimum sizes follow the regulations of all 16 German states – but without guarantee. Your permit and the water rules always apply. You can enter your own rules."
+   }
+  },
+  {
+   "id": "sprachen",
+   "thema": "technik",
+   "status": "ok",
+   "links": [
+    "einstellungen"
+   ],
+   "de": {
+    "f": "In welchen Sprachen gibt es PikeD?",
+    "a": "In 10 Sprachen: Deutsch, Englisch, Französisch, Italienisch, Polnisch, Tschechisch, Slowakisch, Slowenisch, Ungarisch und Kroatisch."
+   },
+   "en": {
+    "f": "Which languages does PikeD support?",
+    "a": "10 languages: German, English, French, Italian, Polish, Czech, Slovak, Slovenian, Hungarian and Croatian."
+   }
+  },
+  {
+   "id": "beissindex-genau",
+   "thema": "technik",
+   "status": "ok",
+   "links": [
+    "beissindex"
+   ],
+   "de": {
+    "f": "Wie genau ist der Beißindex?",
+    "a": "Er ist eine Schätzung aus Wassertemperatur und Tageszeit, die am meisten zählen, und dazu Licht, Wind, Luftdruck und Mond. Mit PikeD Pro lernt er aus deinen eigenen Touren dazu."
+   },
+   "en": {
+    "f": "How accurate is the bite index?",
+    "a": "It is an estimate from water temperature and time of day, which matter most, plus light, wind, pressure and moon. With PikeD Pro it learns from your own trips."
+   }
+  },
+  {
+   "id": "wassertemperatur",
+   "thema": "technik",
+   "status": "ok",
+   "links": [
+    "wassertemperatur"
+   ],
+   "de": {
+    "f": "Woher kommt die Wassertemperatur?",
+    "a": "Sie wird aus dem Wetter der letzten Wochen geschätzt. An vielen Flüssen ist sie gemessen, und misst du selbst nach, wird sie für dein Gewässer genauer."
+   },
+   "en": {
+    "f": "Where does the water temperature come from?",
+    "a": "It is estimated from the weather of recent weeks. On many rivers it is measured, and if you measure it yourself it becomes more accurate for your water."
+   }
+  },
+  {
+   "id": "stroemung",
+   "thema": "technik",
+   "status": "ok",
+   "links": [
+    "wasser"
+   ],
+   "de": {
+    "f": "Was bedeutet die Strömung?",
+    "a": "PikeD vergleicht den Abfluss an deinem Fluss mit dem, was zu dieser Jahreszeit normal ist: schwächer, normal oder stärker. An großen Flüssen gibt es dazu eine geschätzte Fließgeschwindigkeit in Metern pro Sekunde."
+   },
+   "en": {
+    "f": "What does the current mean?",
+    "a": "PikeD compares the discharge on your river with what is normal for the season: weaker, normal or stronger. On big rivers there is also an estimated flow speed in metres per second."
+   }
+  },
+  {
+   "id": "fehler-melden",
+   "thema": "technik",
+   "status": "ok",
+   "links": [],
+   "de": {
+    "f": "Wie melde ich einen Fehler?",
+    "a": "In der App unter Mehr → Feedback – oder per Mail an info@piked.app."
+   },
+   "en": {
+    "f": "How do I report a bug?",
+    "a": "In the app under More → Feedback – or by email to info@piked.app."
+   }
+  },
+  {
+   "id": "daten-wo",
+   "thema": "server",
+   "status": "ok",
+   "links": [
+    "konto"
+   ],
+   "de": {
+    "f": "Wo liegen meine Daten?",
+    "a": "Alles, was du einträgst, liegt auf deinem Handy. Nur wenn du ein Konto nutzt (Crews, Cloud-Sicherung) oder die anonyme Statistik einschaltest, kommt etwas auf unseren Server: Supabase in einem Rechenzentrum in Irland (EU)."
+   },
+   "en": {
+    "f": "Where is my data stored?",
+    "a": "Everything you enter is stored on your phone. Only if you use an account (crews, cloud backup) or turn on the anonymous statistics does anything reach our server: Supabase in a data centre in Ireland (EU)."
+   }
+  },
+  {
+   "id": "offline",
+   "thema": "server",
+   "status": "ok",
+   "links": [],
+   "de": {
+    "f": "Funktioniert PikeD ohne Netz?",
+    "a": "Ja. Fänge, Fotos, Touren, Fangbuch, Spots, Scheine und die Gewässer der 13 Länder gehen ohne Netz. Fehlendes Wetter holt PikeD nach, sobald du wieder Netz hast."
+   },
+   "en": {
+    "f": "Does PikeD work offline?",
+    "a": "Yes. Catches, photos, trips, catch log, spots, permits and the waters of the 13 countries work without signal. PikeD fetches missing weather as soon as you are back online."
+   }
+  },
+  {
+   "id": "handywechsel",
+   "thema": "server",
+   "status": "ok",
+   "links": [
+    "sicherung"
+   ],
+   "de": {
+    "f": "Wie nehme ich meine Daten aufs neue Handy mit?",
+    "a": "Mit Konto und Cloud-Sicherung (Pro): auf dem neuen Handy anmelden und die Sicherung laden. Ohne Konto: Mehr → Datensicherung → „Sicherung als Datei“ und die Datei auf dem neuen Handy laden."
+   },
+   "en": {
+    "f": "How do I move my data to a new phone?",
+    "a": "With account and cloud backup (Pro): sign in on the new phone and load the backup. Without an account: More → Backup → “Backup as file” and load the file on the new phone."
+   }
+  },
+  {
+   "id": "app-loeschen",
+   "thema": "server",
+   "status": "ok",
+   "links": [
+    "sicherung"
+   ],
+   "de": {
+    "f": "Was passiert, wenn ich die App lösche?",
+    "a": "Dann sind die Daten auf dem Handy weg. Mach vorher eine Sicherung – als Datei oder in der Cloud."
+   },
+   "en": {
+    "f": "What happens if I delete the app?",
+    "a": "Then the data on the phone is gone. Make a backup first – as a file or in the cloud."
+   }
+  },
+  {
+   "id": "konto-noetig",
+   "thema": "server",
+   "status": "ok",
+   "links": [
+    "konto"
+   ],
+   "de": {
+    "f": "Brauche ich ein Konto?",
+    "a": "Nein. Ein Konto brauchst du nur für Crews und die Cloud-Sicherung."
+   },
+   "en": {
+    "f": "Do I need an account?",
+    "a": "No. You only need an account for crews and the cloud backup."
+   }
+  },
+  {
+   "id": "konto-loeschen",
+   "thema": "server",
+   "status": "ok",
+   "links": [
+    "konto"
+   ],
+   "de": {
+    "f": "Wie lösche ich mein Konto?",
+    "a": "In der App unter Mehr → Konto → „Konto löschen“. Dein Konto und alles, was daran hängt, wird sofort vom Server gelöscht – auch Cloud-Sicherungen und in Crews Geteiltes. Auf deinem Handy bleibt alles erhalten."
+   },
+   "en": {
+    "f": "How do I delete my account?",
+    "a": "In the app under More → Account → “Delete account”. Your account and everything linked to it is deleted from the server immediately – including cloud backups and anything shared in crews. Everything on your phone stays."
+   }
+  },
+  {
+   "id": "spots-geschuetzt",
+   "thema": "datenschutz",
+   "status": "ok",
+   "links": [
+    "spots"
+   ],
+   "de": {
+    "f": "Sind meine Spots geschützt?",
+    "a": "Ja. Spots und genaue Standorte verlassen dein Handy nie – außer in deiner privaten Cloud-Sicherung, an die nur du kommst. Crews und die freiwillige anonyme Statistik sehen höchstens den Namen des Gewässers."
+   },
+   "en": {
+    "f": "Are my spots protected?",
+    "a": "Yes. Spots and exact locations never leave your phone – except in your private cloud backup, which only you can access. Crews and the optional anonymous statistics see at most the name of the water."
+   }
+  },
+  {
+   "id": "gps-fotos",
+   "thema": "datenschutz",
+   "status": "ok",
+   "links": [
+    "foto-teilen"
+   ],
+   "de": {
+    "f": "Steht in geteilten Fotos mein Standort?",
+    "a": "Nein. Fotos für die Crew und geteilte Bilder haben keine GPS-Daten. Mit dem Foto-Schutz (Pro) machst du Ufer, Brücken und Häuser im Hintergrund unscharf."
+   },
+   "en": {
+    "f": "Do shared photos contain my location?",
+    "a": "No. Photos for your crew and shared pictures carry no GPS data. With photo protection (Pro) you blur banks, bridges and houses in the background."
+   }
+  },
+  {
+   "id": "werbung-tracking",
+   "thema": "datenschutz",
+   "status": "ok",
+   "links": [],
+   "de": {
+    "f": "Gibt es Werbung oder Tracking?",
+    "a": "Nein. Keine Werbe-Netzwerke, keine Analyse-Tools, kein Verkauf von Daten. Die Nutzungs-Statistik ist freiwillig und anonym."
+   },
+   "en": {
+    "f": "Are there ads or tracking?",
+    "a": "No. No ad networks, no analytics tools, no selling of data. The usage statistics are optional and anonymous."
+   }
+  },
+  {
+   "id": "standort",
+   "thema": "datenschutz",
+   "status": "ok",
+   "links": [
+    "tour"
+   ],
+   "de": {
+    "f": "Wofür braucht PikeD meinen Standort?",
+    "a": "Für das nächste Gewässer, das Wetter, die Tour-Strecke und den Ort beim Fang. Fürs Wetter schickt PikeD nur grob gerundete Koordinaten (etwa 1 Kilometer)."
+   },
+   "en": {
+    "f": "Why does PikeD need my location?",
+    "a": "For the nearest water, the weather, the trip route and the place of a catch. For the weather PikeD sends only roughly rounded coordinates (about 1 kilometre)."
+   }
+  },
+  {
+   "id": "statistik-was",
+   "thema": "statistik",
+   "status": "ok",
+   "links": [],
+   "de": {
+    "f": "Was ist die anonyme Statistik?",
+    "a": "Wenn du zustimmst, schickt PikeD deine Fänge ohne Spot und ohne Namen an unseren Server – nur Art, Länge, Köderart und das Gewässer. Daraus entstehen später Auswertungen für alle. Ausschalten geht jederzeit unter Mehr → Statistik teilen."
+   },
+   "en": {
+    "f": "What are the anonymous statistics?",
+    "a": "If you agree, PikeD sends your catches without spot and name to our server – only species, length, lure type and the water. Later this gives insights for everyone. You can switch it off at any time under More → Share statistics."
+   }
+  },
+  {
+   "id": "kostenlos",
+   "thema": "abo",
+   "status": "ok",
+   "links": [
+    "vergleich"
+   ],
+   "de": {
+    "f": "Was ist kostenlos?",
+    "a": "Fänge eintragen, Touren, Karte im Heimatland, Wetter für 7 Tage, Beißindex für jetzt, Köder-Tipp mit Köderart, Köderbox bis 20 Köder, Hochwasser-Lage, Schonzeit-Warnung, Rotlicht und das Köder-Lexikon."
+   },
+   "en": {
+    "f": "What is free?",
+    "a": "Logging catches, trips, the map of your home country, 7-day weather, bite index for now, lure tip with lure type, lure box up to 20 lures, flood situation, closed-season warning, red light and the lure guide."
+   }
+  },
+  {
+   "id": "preis",
+   "thema": "abo",
+   "status": "ok",
+   "links": [
+    "vergleich"
+   ],
+   "de": {
+    "f": "Was kostet PikeD Pro?",
+    "a": "49,99 € im Jahr (4,17 € im Monat) oder 5,99 € im Monat, jeweils mit 1 Monat gratis. Bezahlt wird über den App Store. Bis zum Start am 01.05.2027 ist für alle Tester alles frei."
+   },
+   "en": {
+    "f": "How much is PikeD Pro?",
+    "a": "€49.99 per year (€4.17 a month) or €5.99 per month, each with 1 month free. Payment runs through the App Store. Until the launch on 1 May 2027 everything is free for all testers."
+   }
+  },
+  {
+   "id": "kuendigen",
+   "thema": "abo",
+   "status": "ok",
+   "links": [],
+   "de": {
+    "f": "Wie kündige ich PikeD Pro?",
+    "a": "Jederzeit in den Einstellungen deines iPhones → dein Name → Abonnements. Pro läuft bis zum Ende des bezahlten Zeitraums weiter."
+   },
+   "en": {
+    "f": "How do I cancel PikeD Pro?",
+    "a": "At any time in your iPhone settings → your name → Subscriptions. Pro keeps running until the end of the paid period."
+   }
+  },
+  {
+   "id": "nach-kuendigung",
+   "thema": "abo",
+   "status": "ok",
+   "links": [],
+   "de": {
+    "f": "Was passiert nach der Kündigung?",
+    "a": "PikeD läuft kostenlos weiter, deine Daten bleiben. Nur die Pro-Funktionen sind dann wieder gesperrt."
+   },
+   "en": {
+    "f": "What happens after cancelling?",
+    "a": "PikeD keeps running for free and your data stays. Only the Pro features are locked again."
+   }
+  },
+  {
+   "id": "testphase",
+   "thema": "abo",
+   "status": "ok",
+   "links": [],
+   "de": {
+    "f": "Wie lange ist alles kostenlos?",
+    "a": "Bis zum Start am 01.05.2027 ist für alle Tester alles frei. Testangler bekommen danach ein Jahr PikeD Pro geschenkt."
+   },
+   "en": {
+    "f": "How long is everything free?",
+    "a": "Until the launch on 1 May 2027 everything is free for all testers. Test anglers then get one year of PikeD Pro as a gift."
+   }
+  },
+  {
+   "id": "testangler",
+   "thema": "abo",
+   "status": "ok",
+   "links": [],
+   "de": {
+    "f": "Wie werde ich Testangler?",
+    "a": "Auf piked.app mit deiner E-Mail eintragen und die Mail bestätigen. Sobald die öffentliche Testphase startet, kommt die Einladung zu TestFlight. Als Dankeschön gibt es ein Jahr PikeD Pro ab dem Start und danach den Gründerpreis."
+   },
+   "en": {
+    "f": "How do I become a test angler?",
+    "a": "Sign up on piked.app with your email and confirm the email. As soon as the public test phase starts, the TestFlight invitation arrives. As a thank you you get one year of PikeD Pro from the launch and the founder price afterwards."
+   }
+  },
+  {
+   "id": "gruender",
+   "thema": "abo",
+   "status": "ok",
+   "links": [],
+   "de": {
+    "f": "Was ist der Gründerpreis?",
+    "a": "PikeD Pro für 39,99 € im Jahr statt 49,99 € – solange dein Abo läuft, mit 1 Monat gratis und Gründer-Abzeichen. Für die Warteliste abschließbar bis 15.05.2027, für Testangler ohne Frist. Alle Bedingungen auf piked.app/gruender."
+   },
+   "en": {
+    "f": "What is the founder price?",
+    "a": "PikeD Pro for €39.99 a year instead of €49.99 – for as long as your subscription runs, with 1 month free and a founder badge. For the waiting list until 15 May 2027, for test anglers without a deadline. All terms on piked.app/en/founder.html."
+   }
+  },
+  {
+   "id": "gruender-code",
+   "thema": "abo",
+   "status": "ok",
+   "links": [],
+   "de": {
+    "f": "Wofür ist der Gründer-Code?",
+    "a": "Er steht in deiner Mail (PIKE-XXXXXX). Meldest du dich in der App mit einer anderen E-Mail an, zum Beispiel mit Apple, gibst du ihn unter Mehr → PikeD Pro ein – dann erkennt dich PikeD als Gründer oder Testangler."
+   },
+   "en": {
+    "f": "What is the founder code for?",
+    "a": "It is in your email (PIKE-XXXXXX). If you sign in to the app with a different email, for example with Apple, enter it under More → PikeD Pro – then PikeD recognises you as a founder or test angler."
+   }
+  },
+  {
+   "id": "zahlungsdaten",
+   "thema": "abo",
+   "status": "ok",
+   "links": [],
+   "de": {
+    "f": "Bekommt PikeD meine Zahlungsdaten?",
+    "a": "Nein. Bezahlt wird komplett über den App Store, wir sehen nie deine Kreditkarte oder Ähnliches."
+   },
+   "en": {
+    "f": "Does PikeD get my payment details?",
+    "a": "No. Payment runs entirely through the App Store; we never see your credit card or similar."
+   }
+  },
+  {
+   "id": "heimatland",
+   "thema": "abo",
+   "status": "ok",
+   "links": [
+    "einstellungen"
+   ],
+   "de": {
+    "f": "Was ist das Heimatland?",
+    "a": "Gewässer in deinem Heimatland sind kostenlos, alle 13 Länder gibt es mit PikeD Pro. PikeD erkennt das Heimatland aus deinem iPhone; einmal kannst du es in den Einstellungen ändern. Fänge eintragen geht überall."
+   },
+   "en": {
+    "f": "What is the home country?",
+    "a": "Waters in your home country are free, all 13 countries come with PikeD Pro. PikeD detects the home country from your iPhone; you can change it once in the settings. Logging catches works everywhere."
+   }
+  },
+  {
+   "id": "crew-was",
+   "thema": "crews",
+   "status": "ok",
+   "links": [
+    "crews"
+   ],
+   "de": {
+    "f": "Was ist eine Crew?",
+    "a": "Eine geschlossene Gruppe mit bis zu 20 Anglern. Was darin geteilt wird, sieht niemand sonst – nichts ist öffentlich."
+   },
+   "en": {
+    "f": "What is a crew?",
+    "a": "A closed group of up to 20 anglers. What is shared there, nobody else sees – nothing is public."
+   }
+  },
+  {
+   "id": "crew-sieht",
+   "thema": "crews",
+   "status": "ok",
+   "links": [
+    "crews"
+   ],
+   "de": {
+    "f": "Was sieht meine Crew?",
+    "a": "Foto, Art, Länge, Gewicht und den Namen des Gewässers – nie deinen Spot, nie deinen Köder und keine GPS-Daten im Foto."
+   },
+   "en": {
+    "f": "What does my crew see?",
+    "a": "Photo, species, length, weight and the name of the water – never your spot, never your lure and no GPS data in the photo."
+   }
+  },
+  {
+   "id": "crew-kosten",
+   "thema": "crews",
+   "status": "ok",
+   "links": [
+    "crews"
+   ],
+   "de": {
+    "f": "Kosten Crews etwas?",
+    "a": "Beitreten und 3 Fänge im Monat teilen ist kostenlos. Eine Crew gründen und unbegrenzt teilen geht mit PikeD Pro."
+   },
+   "en": {
+    "f": "Do crews cost anything?",
+    "a": "Joining and sharing 3 catches a month is free. Starting a crew and sharing without limit needs PikeD Pro."
+   }
+  },
+  {
+   "id": "crew-melden",
+   "thema": "crews",
+   "status": "ok",
+   "links": [
+    "crews"
+   ],
+   "de": {
+    "f": "Was mache ich bei unpassenden Inhalten?",
+    "a": "Jeden Fang kannst du melden und jede Person blockieren. Gemeldete Inhalte prüfen wir innerhalb von 24 Stunden."
+   },
+   "en": {
+    "f": "What if I see inappropriate content?",
+    "a": "You can report any catch and block any person. We review reported content within 24 hours."
+   }
+  },
+  {
+   "id": "warum-geld",
+   "thema": "kritisch",
+   "status": "ok",
+   "links": [],
+   "de": {
+    "f": "Warum kostet Pro Geld?",
+    "a": "Server, Wetterdaten und die Entwicklung kosten laufend Geld. Alles, was du am Wasser wirklich brauchst, bleibt kostenlos – ohne Werbung und ohne Verkauf von Daten."
+   },
+   "en": {
+    "f": "Why does Pro cost money?",
+    "a": "Servers, weather data and development cost money every month. Everything you really need at the water stays free – without ads and without selling data."
+   }
+  },
+  {
+   "id": "wenn-weg",
+   "thema": "kritisch",
+   "status": "ok",
+   "links": [],
+   "de": {
+    "f": "Was passiert, wenn es PikeD einmal nicht mehr gibt?",
+    "a": "Deine Daten liegen auf deinem Handy und lassen sich jederzeit als Datei sichern. Daran ändert sich nichts."
+   },
+   "en": {
+    "f": "What happens if PikeD ever stops?",
+    "a": "Your data is on your phone and can be backed up as a file at any time. That will not change."
+   }
+  },
+  {
+   "id": "akku",
+   "thema": "kritisch",
+   "status": "ok",
+   "links": [
+    "tour"
+   ],
+   "de": {
+    "f": "Braucht die Tour viel Akku?",
+    "a": "Die Aufzeichnung nutzt GPS und braucht etwas Akku. PikeD ignoriert ungenaue Punkte und kleine Bewegungen, um zu sparen. Für lange Touren lohnt sich eine Powerbank."
+   },
+   "en": {
+    "f": "Does a trip use a lot of battery?",
+    "a": "Recording uses GPS and needs some battery. PikeD ignores inaccurate points and small movements to save power. For long trips a power bank is worth it."
+   }
+  }
+ ]
+}

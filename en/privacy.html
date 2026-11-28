@@ -122,6 +122,19 @@
     <p>The data is stored at Supabase (data centre in Ireland, EU). We send emails via our mailbox <a href="mailto:app@piked.app">app@piked.app</a> at IONOS SE (Montabaur, Germany) or via Mailjet (Sinch, Paris, EU). We only use the data to write to you about the test phase, the launch of PikeD and your founder price, and to recognise you as a founder in the app – via your confirmed login email or the founder code. We then store the link between your account and the entry.</p>
     <p>The legal basis is your consent (Art. 6(1)(a) GDPR), which you give with the tick box and the confirmation link (double opt-in). You can withdraw it at any time via the unsubscribe link in every email or at <a href="mailto:info@piked.app">info@piked.app</a> – we then delete the entry. We delete unconfirmed sign-ups automatically after 30 days. To prevent abuse the server briefly remembers (at most 1 hour, in memory only) how often an internet address has signed up.</p>
 
+    <h2 id="testflight">Invitation via TestFlight</h2>
+    <p>Test anglers install PikeD via TestFlight, Apple’s test app. For this we email you a public invitation link. When you redeem it, Apple processes your Apple ID and device information, and you can send us feedback and crash reports via TestFlight. Apple’s privacy policy applies. The legal basis is taking part in the test phase (Art. 6(1)(b) GDPR).</p>
+
+    <h2 id="assistent">Help assistant “Ask PikeD” and read-aloud</h2>
+    <p>On piked.app/hilfe the AI assistant Kim answers questions about PikeD – only from our help texts. We send your question and the last messages of the conversation via our server (Supabase, Ireland) to Anthropic PBC (USA); the AI model Claude creates the answer. Anthropic does not use the content for training and deletes it after a short time. Transfers to the USA are covered by the EU-US Data Privacy Framework and the standard contractual clauses.</p>
+    <p>We store the question itself, the language and whether it was answered – without IP address and without names – to improve the help, and delete it after 365 days. To prevent abuse we count questions per day using a checksum of the IP address and a secret value that changes daily. Please do not type in personal data.</p>
+    <p>Read-aloud: if you tap the speaker, the answer is spoken by Google Cloud Text-to-Speech (Google Ireland / Google LLC, USA); only the answer text is transmitted. If that fails, your device reads it out itself. If you speak a question, your browser’s speech recognition (e.g. Apple or Google) converts it – we only receive the text.</p>
+    <p>The legal basis is our legitimate interest in good help (Art. 6(1)(f) GDPR). Use is voluntary – all answers can also be read in the help.</p>
+
+    <h2 id="besucher">Visitor counter (no cookies)</h2>
+    <p>When a page opens, piked.app sends once to our server (Supabase, Ireland): which page, the page language, the browser language, where you came from (e.g. “instagram” from the link or the referring domain) and whether you use a phone. We also store a checksum of IP address, browser, day and a secret value – it changes every day and only serves to count visitors per day once. We do not store the IP address itself and use no cookies or storage on your device.</p>
+    <p>The legal basis is our legitimate interest in understanding how many visitors come and which advertising works (Art. 6(1)(f) GDPR). We delete the data after 14 months.</p>
+
     <h2>This website</h2>
     <p>This website uses no cookies, no analytics or advertising services and loads no content from third-party servers (not even fonts).</p>
     <p>It is hosted on GitHub Pages (GitHub, Inc., USA). When you visit, GitHub necessarily processes your IP address and browser information to deliver the page and protect it against attacks. The legal basis is Art. 6(1)(f) GDPR (legitimate interest in a secure, available website). Transfers to the USA are covered by the EU-US Data Privacy Framework.</p>
@@ -131,8 +144,9 @@
   <footer>
     <div class="breite">
       <span>Water data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span>
-      <span><a href="imprint.html">Imprint</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms of use</a></span>
+      <span><a href="../hilfe/">Help & FAQ</a> · <a href="imprint.html">Imprint</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms of use</a> · <a href="delete-account.html">Delete account</a></span>
     </div>
   </footer>
+  <script src="../zaehler.js" defer></script>
 </body>
 </html>

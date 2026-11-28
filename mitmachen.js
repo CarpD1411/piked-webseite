@@ -23,7 +23,8 @@
   };
   var p = new URLSearchParams(location.search);
 
-  // Wie carpd.de: zuerst nur „Testangler werden“. Erst wenn alle Plätze vergeben sind, erscheint der Gründerpreis.
+  // Wie carpd.de: zuerst „Testangler werden“, darunter der Gründerpreis. Sind alle Plätze vergeben, verschwindet das
+  // Testangler-Formular und der Gründerpreis steht oben.
   // Vorschau ansehen: index.html?voll (Plätze voll) bzw. ?frei=12
   var box = document.querySelector('.mitmachen-einzeln');
   function zeigen(stand) {
@@ -35,8 +36,8 @@
       h.innerHTML = '<b>' + box.dataset.vollTitel + '</b> ' + box.dataset.vollText;
       h.hidden = false;
       test.hidden = true;
-      gruender.hidden = false;
-      document.querySelectorAll('a[href="#mitmachen"].knopf').forEach(function (k) { k.textContent = gruender.querySelector('h3').textContent; });
+      gruender.querySelector('h3').textContent = gruender.dataset.titelVorn || gruender.querySelector('h3').textContent;
+      document.querySelectorAll('a[href="#mitmachen"].knopf').forEach(function (k) { k.textContent = gruender.querySelector('button').textContent; });
     } else if (stand.frei) {
       var f = test.querySelector('.frei');
       f.textContent = box.dataset.frei.replace('{n}', stand.frei);

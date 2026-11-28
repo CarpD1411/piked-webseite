@@ -122,6 +122,19 @@
     <p>Die Daten liegen bei Supabase (Rechenzentrum in Irland, EU). Die Mails verschicken wir über unser Postfach <a href="mailto:app@piked.app">app@piked.app</a> bei IONOS SE (Montabaur) bzw. über Mailjet (Sinch, Paris, EU). Wir verwenden die Daten nur, um dir zur Testphase, zum Start von PikeD und zu deinem Gründerpreis zu schreiben, und um dich in der App als Gründer zu erkennen – über deine bestätigte Login-E-Mail oder den Gründer-Code. Dann speichern wir die Verbindung deines Kontos mit dem Eintrag.</p>
     <p>Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die du mit dem Häkchen und dem Bestätigungslink gibst (Double-Opt-in). Du kannst sie jederzeit über den Abmelde-Link in jeder Mail oder an <a href="mailto:info@piked.app">info@piked.app</a> widerrufen – dann löschen wir den Eintrag. Unbestätigte Anmeldungen löschen wir nach 30 Tagen automatisch. Zum Schutz vor Missbrauch merkt sich der Server kurzzeitig (höchstens 1 Stunde, nur im Arbeitsspeicher), wie oft sich eine Internet-Adresse angemeldet hat.</p>
 
+    <h2 id="testflight">Einladung über TestFlight</h2>
+    <p>Testangler laden PikeD über TestFlight, die Test-App von Apple. Dafür schicken wir dir einen öffentlichen Einladungslink per Mail. Beim Einlösen verarbeitet Apple deine Apple-ID und Angaben zu deinem Gerät, und du kannst uns über TestFlight Feedback und Absturzberichte schicken. Dafür gelten die Datenschutzbestimmungen von Apple. Rechtsgrundlage ist die Teilnahme an der Testphase (Art. 6 Abs. 1 lit. b DSGVO).</p>
+
+    <h2 id="assistent">Hilfe-Assistentin „Frag PikeD“ und Vorlesen</h2>
+    <p>Auf piked.app/hilfe beantwortet die KI-Assistentin Kim Fragen zu PikeD – nur aus unseren Hilfe-Texten. Deine Frage und die letzten Nachrichten des Gesprächs schicken wir über unseren Server (Supabase, Irland) an Anthropic PBC (USA), das KI-Modell Claude erzeugt die Antwort. Anthropic verwendet die Inhalte nicht zum Training und löscht sie nach kurzer Zeit. Für die Übermittlung in die USA gilt das EU-US Data Privacy Framework, zusätzlich die Standardvertragsklauseln.</p>
+    <p>Wir speichern die Frage selbst, die Sprache und ob sie beantwortet wurde – ohne IP-Adresse und ohne Namen –, um die Hilfe zu verbessern, und löschen sie nach 365 Tagen. Gegen Missbrauch zählen wir Fragen pro Tag mit einer Prüfsumme aus IP-Adresse und einem geheimen Wert, die täglich wechselt. Bitte tipp keine persönlichen Daten ein.</p>
+    <p>Vorlesen: Tippst du auf den Lautsprecher, wird die Antwort von Google Cloud Text-to-Speech (Google Ireland / Google LLC, USA) gesprochen; übertragen wird nur der Antworttext. Klappt das nicht, liest dein Gerät selbst vor. Sprichst du eine Frage ein, übernimmt die Spracherkennung deines Browsers (z. B. Apple oder Google) die Umwandlung – wir bekommen nur den Text.</p>
+    <p>Rechtsgrundlage ist unser berechtigtes Interesse an einer guten Hilfe (Art. 6 Abs. 1 lit. f DSGVO). Die Nutzung ist freiwillig – alle Antworten stehen auch in der Hilfe zum Nachlesen.</p>
+
+    <h2 id="besucher">Besucherzähler (ohne Cookies)</h2>
+    <p>Beim Öffnen einer Seite schickt piked.app einmal an unseren Server (Supabase, Irland): welche Seite, die Seitensprache, die Browsersprache, woher du kamst (z. B. „instagram“ aus dem Link oder die verweisende Domain) und ob du ein Handy nutzt. Dazu speichern wir eine Prüfsumme aus IP-Adresse, Browser, Tag und einem geheimen Wert – sie wechselt jeden Tag und dient nur dazu, Besucher pro Tag nicht doppelt zu zählen. Die IP-Adresse selbst speichern wir nicht, Cookies oder Speicher auf deinem Gerät verwenden wir nicht.</p>
+    <p>Rechtsgrundlage ist unser berechtigtes Interesse zu verstehen, wie viele Besucher kommen und welche Werbung wirkt (Art. 6 Abs. 1 lit. f DSGVO). Die Daten löschen wir nach 14 Monaten.</p>
+
     <h2>Diese Webseite</h2>
     <p>Diese Webseite verwendet keine Cookies, keine Analyse- oder Werbedienste und lädt keine Inhalte von fremden Servern (auch keine Schriften).</p>
     <p>Sie liegt bei GitHub Pages (GitHub, Inc., USA). Beim Aufruf verarbeitet GitHub technisch bedingt deine IP-Adresse und Angaben zum Browser, um die Seite auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren, erreichbaren Webseite). Für Übermittlungen in die USA gilt das EU-US Data Privacy Framework.</p>
@@ -131,8 +144,9 @@
   <footer>
     <div class="breite">
       <span>Gewässerdaten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a></span>
-      <span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a></span>
+      <span><a href="hilfe/">Hilfe & FAQ</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a> · <a href="konto-loeschen.html">Konto löschen</a></span>
     </div>
   </footer>
+  <script src="zaehler.js" defer></script>
 </body>
 </html>
