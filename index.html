@@ -81,7 +81,7 @@
         <div class="abschnitt-kopf"><h2>Alles für deine Tour.</h2><p>Nur fürs Raubfischangeln, ohne Ballast. In der Reihenfolge, in der du es brauchst: vom Planen bis zum Rückblick.</p></div>
         <ul class="wegweiser"><li><a href="#vorher">Vorher</a></li><li><a href="#am-wasser">Am Wasser</a></li><li><a href="#wasser">Das Wasser lesen</a></li><li><a href="#koeder">Köder</a></li><li><a href="#fang">Beim Fang</a></li><li><a href="#danach">Danach</a></li></ul>
           <div class="phase" id="vorher">
-            <div class="handy platzhalter" aria-hidden="true"><span>Gewässer-Karte<small>Seen, Flüsse und Kanäle</small><em>Bildschirmfoto folgt</em></span></div>
+            <div class="handy"><img src="bilder/karte.jpg" alt="Gewässer-Karte – Seen, Flüsse und Kanäle" width="450" height="976" loading="lazy"></div>
             <div>
               <p class="wann">Vorher</p>
               <h3>Planen, wohin es geht.</h3>
@@ -93,7 +93,7 @@
             </div>
           </div>
           <div class="phase" id="am-wasser">
-            <div class="handy platzhalter" aria-hidden="true"><span>Heute<small>Wetter, Luftdruck, Beißindex</small><em>Bildschirmfoto folgt</em></span></div>
+            <div class="handy"><img src="bilder/heute.jpg" alt="Heute – Wetter, Luftdruck, Beißindex" width="450" height="976" loading="lazy"></div>
             <div>
               <p class="wann">Am Wasser</p>
               <h3>Wann lohnt es sich?</h3>
@@ -117,7 +117,7 @@
             </div>
           </div>
           <div class="phase" id="koeder">
-            <div class="handy platzhalter" aria-hidden="true"><span>Köder-Tipp<small>aus Wasser, Licht und deiner Box</small><em>Bildschirmfoto folgt</em></span></div>
+            <div class="handy"><img src="bilder/koederbox.jpg" alt="Köder-Tipp – aus Wasser, Licht und deiner Box" width="450" height="976" loading="lazy"></div>
             <div>
               <p class="wann">Köder <span class="neu">NEU</span></p>
               <h3>Welcher Köder passt?</h3>
@@ -141,7 +141,7 @@
             </div>
           </div>
           <div class="phase" id="danach">
-            <div class="handy platzhalter" aria-hidden="true"><span>Fangbuch<small>Statistik und Jahresrückblick</small><em>Bildschirmfoto folgt</em></span></div>
+            <div class="handy"><img src="bilder/fangbuch.jpg" alt="Fangbuch – Statistik und Jahresrückblick" width="450" height="976" loading="lazy"></div>
             <div>
               <p class="wann">Danach</p>
               <h3>Sehen, was wirklich fängt.</h3>
@@ -175,10 +175,12 @@
 
     <section id="mitmachen">
       <div class="breite">
-        <div class="abschnitt-kopf"><h2>Mach mit – vor dem Start.</h2><p>PikeD startet am 01.05.2027 im App Store. Hilf uns vorher als Testangler – oder sichere dir den Gründerpreis.</p></div>
-        <div class="zwei">
+        <div class="abschnitt-kopf"><h2>Testangler gesucht.</h2><p>PikeD startet am 01.05.2027 im App Store. Vorher suchen wir 200 Raubfischangler, die PikeD am Wasser testen – als Dankeschön gibt es ein Jahr PikeD Pro gratis.</p></div>
+        <div class="mitmachen-einzeln" data-voll-titel="Alle Testangler-Plätze sind vergeben – danke!" data-voll-text="Verpasst? Sichere dir jetzt den Gründerpreis." data-frei="Noch {n} Plätze frei">
+          <p class="voll-hinweis" hidden></p>
           <form class="liste mitmachen" data-liste="test" data-sprache="de" novalidate>
             <h3>Testangler werden</h3>
+            <p class="frei" hidden></p>
             <ul><li><span>✓ PikeD jetzt testen (iPhone, über TestFlight)</span></li><li><span>✓ 1 Jahr PikeD Pro gratis ab dem Start</span></li><li><span>✓ Danach der Gründerpreis – und dein Gründer-Abzeichen</span></li></ul>
             <label>Deine E-Mail-Adresse<input type="email" name="email" autocomplete="email" required></label>
             <label>Vorname (freiwillig)<input type="text" name="vorname" autocomplete="given-name" maxlength="40"></label>
@@ -188,7 +190,7 @@
             <p class="meldung" role="status"></p>
             <p class="klein">Du bekommst eine Mail zur Bestätigung. Nur bestätigte Adressen zählen.</p>
           </form>
-          <form class="liste mitmachen" data-liste="gruender" data-sprache="de" novalidate>
+          <form class="liste mitmachen" data-liste="gruender" data-sprache="de" novalidate hidden>
             <h3>Gründerpreis sichern</h3>
             <ul><li><span>✓ PikeD Pro für 39,99 € statt 49,99 € im Jahr</span></li><li><span>✓ Solange dein Abo läuft – mit 1 Monat gratis</span></li><li><span>✓ Gründer-Abzeichen in der App</span></li></ul>
             <label>Deine E-Mail-Adresse<input type="email" name="email" autocomplete="email" required></label>

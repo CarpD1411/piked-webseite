@@ -81,7 +81,7 @@
         <div class="abschnitt-kopf"><h2>Everything for your trip.</h2><p>Only for predator fishing, no clutter. In the order you need it: from planning to looking back.</p></div>
         <ul class="wegweiser"><li><a href="#vorher">Before</a></li><li><a href="#am-wasser">At the water</a></li><li><a href="#wasser">Reading the water</a></li><li><a href="#koeder">Lures</a></li><li><a href="#fang">When you catch</a></li><li><a href="#danach">Afterwards</a></li></ul>
           <div class="phase" id="vorher">
-            <div class="handy platzhalter" aria-hidden="true"><span>Water map<small>lakes, rivers and canals</small><em>Screenshot coming soon</em></span></div>
+            <div class="handy"><img src="../bilder/karte.jpg" alt="Water map – lakes, rivers and canals" width="450" height="976" loading="lazy"></div>
             <div>
               <p class="wann">Before</p>
               <h3>Plan where to go.</h3>
@@ -93,7 +93,7 @@
             </div>
           </div>
           <div class="phase" id="am-wasser">
-            <div class="handy platzhalter" aria-hidden="true"><span>Today<small>weather, pressure, bite index</small><em>Screenshot coming soon</em></span></div>
+            <div class="handy"><img src="../bilder/heute.jpg" alt="Today – weather, pressure, bite index" width="450" height="976" loading="lazy"></div>
             <div>
               <p class="wann">At the water</p>
               <h3>Is it worth going?</h3>
@@ -117,7 +117,7 @@
             </div>
           </div>
           <div class="phase" id="koeder">
-            <div class="handy platzhalter" aria-hidden="true"><span>Lure tip<small>from water, light and your box</small><em>Screenshot coming soon</em></span></div>
+            <div class="handy"><img src="../bilder/koederbox.jpg" alt="Lure tip – from water, light and your box" width="450" height="976" loading="lazy"></div>
             <div>
               <p class="wann">Lures <span class="neu">NEW</span></p>
               <h3>Which lure fits?</h3>
@@ -141,7 +141,7 @@
             </div>
           </div>
           <div class="phase" id="danach">
-            <div class="handy platzhalter" aria-hidden="true"><span>Catch log<small>statistics and year in review</small><em>Screenshot coming soon</em></span></div>
+            <div class="handy"><img src="../bilder/fangbuch.jpg" alt="Catch log – statistics and year in review" width="450" height="976" loading="lazy"></div>
             <div>
               <p class="wann">Afterwards</p>
               <h3>See what really catches.</h3>
@@ -175,10 +175,12 @@
 
     <section id="mitmachen">
       <div class="breite">
-        <div class="abschnitt-kopf"><h2>Join in – before the launch.</h2><p>PikeD launches on 1 May 2027 in the App Store. Help us beforehand as a test angler – or secure the founder price.</p></div>
-        <div class="zwei">
+        <div class="abschnitt-kopf"><h2>Test anglers wanted.</h2><p>PikeD launches on 1 May 2027 in the App Store. Before that we are looking for 200 predator anglers to test PikeD at the water – as a thank you you get one year of PikeD Pro free.</p></div>
+        <div class="mitmachen-einzeln" data-voll-titel="All test angler spots are taken – thank you!" data-voll-text="Missed it? Secure the founder price now." data-frei="Only {n} spots left">
+          <p class="voll-hinweis" hidden></p>
           <form class="liste mitmachen" data-liste="test" data-sprache="en" novalidate>
             <h3>Become a test angler</h3>
+            <p class="frei" hidden></p>
             <ul><li><span>✓ Test PikeD now (iPhone, via TestFlight)</span></li><li><span>✓ 1 year of PikeD Pro free from the launch</span></li><li><span>✓ Then the founder price – and your founder badge</span></li></ul>
             <label>Your email address<input type="email" name="email" autocomplete="email" required></label>
             <label>First name (optional)<input type="text" name="vorname" autocomplete="given-name" maxlength="40"></label>
@@ -188,7 +190,7 @@
             <p class="meldung" role="status"></p>
             <p class="klein">You will receive an email to confirm. Only confirmed addresses count.</p>
           </form>
-          <form class="liste mitmachen" data-liste="gruender" data-sprache="en" novalidate>
+          <form class="liste mitmachen" data-liste="gruender" data-sprache="en" novalidate hidden>
             <h3>Secure the founder price</h3>
             <ul><li><span>✓ PikeD Pro for €39.99 instead of €49.99 a year</span></li><li><span>✓ As long as your subscription runs – with 1 month free</span></li><li><span>✓ Founder badge in the app</span></li></ul>
             <label>Your email address<input type="email" name="email" autocomplete="email" required></label>

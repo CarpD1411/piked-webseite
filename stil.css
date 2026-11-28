@@ -154,6 +154,10 @@ main > section { padding: 56px 0; }
 .warteliste .knopf { margin: 8px 0 24px; }
 @media (max-width: 760px) { .vergleich { font-size: 14px; } .vergleich tbody th { width: 30%; } }
 
+.mitmachen-einzeln { max-width: 560px; }
+.voll-hinweis { background: var(--flaeche); border: 2px solid var(--akzent); border-radius: 14px; padding: 14px 16px; color: var(--text) !important; }
+.mitmachen .frei { color: var(--akzent-hell) !important; font-family: var(--marke); font-weight: 600; font-size: 18px; margin: 0 0 8px; }
+
 /* Rotlicht-Schalter (wie in der App) */
 .mond { display: inline-flex; align-items: center; gap: 6px; background: none; border: 1px solid var(--rand); border-radius: 999px; padding: 4px 12px; color: var(--nebentext); font: inherit; cursor: pointer; }
 .mond .punkt { width: 10px; height: 10px; border-radius: 50%; background: #c62828; }

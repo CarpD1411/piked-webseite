@@ -222,12 +222,12 @@ const START = {
       titel: 'Alles für deine Tour.',
       text: 'Nur fürs Raubfischangeln, ohne Ballast. In der Reihenfolge, in der du es brauchst: vom Planen bis zum Rückblick.',
       phasen: [
-        { id: 'vorher', wann: 'Vorher', titel: 'Planen, wohin es geht.', bild: ['Gewässer-Karte', 'Seen, Flüsse und Kanäle'], punkte: [
+        { id: 'vorher', foto: 'bilder/karte.jpg', wann: 'Vorher', titel: 'Planen, wohin es geht.', bild: ['Gewässer-Karte', 'Seen, Flüsse und Kanäle'], punkte: [
           ['Gewässer-Karte.', 'Seen, Flüsse und Kanäle in 13 Ländern auf der Satellitenkarte, auch ohne Netz. Eigene Spots, Fotos und Navigation dazu.'],
           ['Planer mit Wetter.', 'Angeltage planen, mit Beißindex, Luftdruck und Wind für den Tag – und einer Erinnerung am Abend vorher.'],
           ['Packliste und Scheine.', 'Zum Abhaken, mit eigenen Vorlagen fürs Ufer oder Boot, und eine Erinnerung, bevor dein Angelschein abläuft.'],
         ] },
-        { id: 'am-wasser', wann: 'Am Wasser', titel: 'Wann lohnt es sich?', bild: ['Heute', 'Wetter, Luftdruck, Beißindex'], punkte: [
+        { id: 'am-wasser', foto: 'bilder/heute.jpg', wann: 'Am Wasser', titel: 'Wann lohnt es sich?', bild: ['Heute', 'Wetter, Luftdruck, Beißindex'], punkte: [
           ['Beißindex je Fischart.', 'Für Hecht, Zander, Barsch, Wels und mehr – aus Wassertemperatur, Tageszeit, Licht, Wind und Luftdruck. Mit der besten Zeit der nächsten 24 Stunden.'],
           ['Luftdruck und Wind.', 'Trend über 3 Stunden, 24 Stunden und 3 Tage, Wind mit Richtung – und ob er auf dein Ufer drückt.'],
           ['Tour mit Strecke.', 'Starte eine Tour, PikeD zeichnet deinen Weg am Ufer auf. Fänge landen automatisch an der richtigen Stelle.'],
@@ -237,7 +237,7 @@ const START = {
           ['Strömung.', 'Stärker oder schwächer als sonst – an großen Flüssen sogar geschätzt in Metern pro Sekunde.'],
           ['Wassertemperatur und Trübung.', 'Geschätzt für dein Gewässer, an vielen Flüssen gemessen, und am See vom Satelliten: klar, angetrübt oder trüb. Miss selbst nach, und PikeD lernt dazu.'],
         ] },
-        { id: 'koeder', wann: 'Köder', titel: 'Welcher Köder passt?', neu: true, bild: ['Köder-Tipp', 'aus Wasser, Licht und deiner Box'], punkte: [
+        { id: 'koeder', foto: 'bilder/koederbox.jpg', wann: 'Köder', titel: 'Welcher Köder passt?', neu: true, bild: ['Köder-Tipp', 'aus Wasser, Licht und deiner Box'], punkte: [
           ['Köder-Tipp.', 'Aus Wassertemperatur, Trübung, Licht und Strömung schlägt PikeD Köderart, Farbe und Größe vor – und sucht passende aus deiner Box.'],
           ['Köderbox.', 'Deine Köder mit Foto, Farbe, Länge und Gewicht. Die Statistik zeigt, welche Farbe und Größe bei dir wirklich fängt.'],
           ['Köder-Lexikon.', '18 Köderarten von Gummifisch bis Jerkbait, erklärt mit Einsatz und Führung. Eigene Arten trägst du selbst ein.'],
@@ -247,7 +247,7 @@ const START = {
           ['Fangfoto mit Selbstauslöser.', 'Countdown mit Piepton und Serienbild, danach suchst du dir das beste Foto aus.'],
           ['Schonzeit-Warnung.', 'Für alle 16 Bundesländer: PikeD warnt dich, wenn ein Fisch geschont ist oder unter dem Mindestmaß liegt.'],
         ] },
-        { id: 'danach', wann: 'Danach', titel: 'Sehen, was wirklich fängt.', bild: ['Fangbuch', 'Statistik und Jahresrückblick'], punkte: [
+        { id: 'danach', foto: 'bilder/fangbuch.jpg', wann: 'Danach', titel: 'Sehen, was wirklich fängt.', bild: ['Fangbuch', 'Statistik und Jahresrückblick'], punkte: [
           ['Fangbuch und Statistik.', 'Fänge nach Art, Köder, Uhrzeit, Luftdruck, Wassertemperatur und Gewässer – und „Was fängt gerade?“.'],
           ['Der Beißindex lernt.', 'Aus deinen eigenen Touren lernt PikeD, welches Wetter bei dir wirklich zählt.'],
           ['Jahresrückblick.', 'Dein Raubfischjahr als Bild zum Teilen – ohne Orte.'],
@@ -289,10 +289,11 @@ const START = {
     },
 
     mitmachen: {
-      titel: 'Mach mit – vor dem Start.',
-      text: 'PikeD startet am 01.05.2027 im App Store. Hilf uns vorher als Testangler – oder sichere dir den Gründerpreis.',
+      titel: 'Testangler gesucht.',
+      text: 'PikeD startet am 01.05.2027 im App Store. Vorher suchen wir 200 Raubfischangler, die PikeD am Wasser testen – als Dankeschön gibt es ein Jahr PikeD Pro gratis.',
       test: { titel: 'Testangler werden', punkte: ['PikeD jetzt testen (iPhone, über TestFlight)', '1 Jahr PikeD Pro gratis ab dem Start', 'Danach der Gründerpreis – und dein Gründer-Abzeichen'], knopf: 'Testangler werden', haken: 'Ich möchte als Testangler mitmachen und Mails zur Testphase und zu meinem Gründerpreis bekommen (Abmelden jederzeit). Mehr in der <a href="datenschutz.html#warteliste">Datenschutzerklärung</a>.' },
       gruender: { titel: 'Gründerpreis sichern', punkte: ['PikeD Pro für 39,99 € statt 49,99 € im Jahr', 'Solange dein Abo läuft – mit 1 Monat gratis', 'Gründer-Abzeichen in der App'], knopf: 'Gründerpreis sichern', haken: 'Ich möchte Infos zu PikeD und zu meinem Gründerpreis per Mail bekommen (Abmelden jederzeit). Mehr in der <a href="datenschutz.html#warteliste">Datenschutzerklärung</a>.' },
+      vollTitel: 'Alle Testangler-Plätze sind vergeben – danke!', vollText: 'Verpasst? Sichere dir jetzt den Gründerpreis.', frei: 'Noch {n} Plätze frei',
       email: 'Deine E-Mail-Adresse', vorname: 'Vorname (freiwillig)', klein: 'Du bekommst eine Mail zur Bestätigung. Nur bestätigte Adressen zählen.', bedingungen: 'Bedingungen zum Gründerpreis', preise: 'Kostenlos & Pro im Vergleich',
     },
 
@@ -343,12 +344,12 @@ const START = {
       titel: 'Everything for your trip.',
       text: 'Only for predator fishing, no clutter. In the order you need it: from planning to looking back.',
       phasen: [
-        { id: 'vorher', wann: 'Before', titel: 'Plan where to go.', bild: ['Water map', 'lakes, rivers and canals'], punkte: [
+        { id: 'vorher', foto: 'bilder/karte.jpg', wann: 'Before', titel: 'Plan where to go.', bild: ['Water map', 'lakes, rivers and canals'], punkte: [
           ['Water map.', 'Lakes, rivers and canals in 13 countries on the satellite map, even offline. With your own spots, photos and navigation.'],
           ['Planner with weather.', 'Plan fishing days with bite index, air pressure and wind for the day – and a reminder the evening before.'],
           ['Packing list and permits.', 'Tick it off, with your own templates for bank or boat, and a reminder before your fishing permit expires.'],
         ] },
-        { id: 'am-wasser', wann: 'At the water', titel: 'Is it worth going?', bild: ['Today', 'weather, pressure, bite index'], punkte: [
+        { id: 'am-wasser', foto: 'bilder/heute.jpg', wann: 'At the water', titel: 'Is it worth going?', bild: ['Today', 'weather, pressure, bite index'], punkte: [
           ['Bite index per species.', 'For pike, zander, perch, catfish and more – from water temperature, time of day, light, wind and air pressure. With the best time of the next 24 hours.'],
           ['Air pressure and wind.', 'Trend over 3 hours, 24 hours and 3 days, wind with direction – and whether it blows onto your bank.'],
           ['Trip with route.', 'Start a trip and PikeD records your way along the bank. Catches land in the right place automatically.'],
@@ -358,7 +359,7 @@ const START = {
           ['Current.', 'Stronger or weaker than usual – on big rivers even estimated in metres per second.'],
           ['Water temperature and clarity.', 'Estimated for your water, measured on many rivers, and on lakes from the satellite: clear, slightly murky or murky. Measure it yourself and PikeD learns.'],
         ] },
-        { id: 'koeder', wann: 'Lures', titel: 'Which lure fits?', neu: true, bild: ['Lure tip', 'from water, light and your box'], punkte: [
+        { id: 'koeder', foto: 'bilder/koederbox.jpg', wann: 'Lures', titel: 'Which lure fits?', neu: true, bild: ['Lure tip', 'from water, light and your box'], punkte: [
           ['Lure tip.', 'From water temperature, clarity, light and current PikeD suggests lure type, colour and size – and picks matching ones from your box.'],
           ['Lure box.', 'Your lures with photo, colour, length and weight. The statistics show which colour and size really catches for you.'],
           ['Lure guide.', '18 lure types from soft bait to jerkbait, explained with use and retrieve. Add your own types yourself.'],
@@ -368,7 +369,7 @@ const START = {
           ['Catch photo with self-timer.', 'Countdown with beep and burst mode, then you pick the best photo.'],
           ['Closed-season warning.', 'For all 16 German states: PikeD warns you when a fish is protected or below the minimum size.'],
         ] },
-        { id: 'danach', wann: 'Afterwards', titel: 'See what really catches.', bild: ['Catch log', 'statistics and year in review'], punkte: [
+        { id: 'danach', foto: 'bilder/fangbuch.jpg', wann: 'Afterwards', titel: 'See what really catches.', bild: ['Catch log', 'statistics and year in review'], punkte: [
           ['Catch log and statistics.', 'Catches by species, lure, time, air pressure, water temperature and water – and “What is catching now?”.'],
           ['The bite index learns.', 'From your own trips PikeD learns which weather really matters for you.'],
           ['Year in review.', 'Your predator year as a picture to share – without places.'],
@@ -410,10 +411,11 @@ const START = {
     },
 
     mitmachen: {
-      titel: 'Join in – before the launch.',
-      text: 'PikeD launches on 1 May 2027 in the App Store. Help us beforehand as a test angler – or secure the founder price.',
+      titel: 'Test anglers wanted.',
+      text: 'PikeD launches on 1 May 2027 in the App Store. Before that we are looking for 200 predator anglers to test PikeD at the water – as a thank you you get one year of PikeD Pro free.',
       test: { titel: 'Become a test angler', punkte: ['Test PikeD now (iPhone, via TestFlight)', '1 year of PikeD Pro free from the launch', 'Then the founder price – and your founder badge'], knopf: 'Become a test angler', haken: 'I would like to take part as a test angler and receive emails about the test phase and my founder price (unsubscribe at any time). More in the <a href="privacy.html#warteliste">privacy policy</a>.' },
       gruender: { titel: 'Secure the founder price', punkte: ['PikeD Pro for €39.99 instead of €49.99 a year', 'As long as your subscription runs – with 1 month free', 'Founder badge in the app'], knopf: 'Secure founder price', haken: 'I would like to receive information about PikeD and my founder price by email (unsubscribe at any time). More in the <a href="privacy.html#warteliste">privacy policy</a>.' },
+      vollTitel: 'All test angler spots are taken – thank you!', vollText: 'Missed it? Secure the founder price now.', frei: 'Only {n} spots left',
       email: 'Your email address', vorname: 'First name (optional)', klein: 'You will receive an email to confirm. Only confirmed addresses count.', bedingungen: 'Founder price terms', preise: 'Free & Pro compared',
     },
 
@@ -439,7 +441,7 @@ function startInhalt(s, st) {
   const phasen = st.tour.phasen
     .map(
       (p) => `          <div class="phase" id="${p.id}">
-            <div class="handy platzhalter" aria-hidden="true"><span>${esc(p.bild[0])}<small>${esc(p.bild[1])}</small><em>${esc(st.platzhalter)}</em></span></div>
+            ${p.foto ? `<div class="handy"><img src="${w}${p.foto}" alt="${esc(p.bild[0])} – ${esc(p.bild[1])}" width="450" height="976" loading="lazy"></div>` : `<div class="handy platzhalter" aria-hidden="true"><span>${esc(p.bild[0])}<small>${esc(p.bild[1])}</small><em>${esc(st.platzhalter)}</em></span></div>`}
             <div>
               <p class="wann">${esc(p.wann)}${p.neu ? ` <span class="neu">${st.neu}</span>` : ''}</p>
               <h3>${esc(p.titel)}</h3>
@@ -507,12 +509,13 @@ ${phasen}
     <section id="mitmachen">
       <div class="breite">
         <div class="abschnitt-kopf"><h2>${esc(st.mitmachen.titel)}</h2><p>${esc(st.mitmachen.text)}</p></div>
-        <div class="zwei">
+        <div class="mitmachen-einzeln" data-voll-titel="${esc(st.mitmachen.vollTitel)}" data-voll-text="${esc(st.mitmachen.vollText)}" data-frei="${esc(st.mitmachen.frei)}">
+          <p class="voll-hinweis" hidden></p>
 ${['test', 'gruender']
   .map((art) => {
     const m = st.mitmachen[art];
-    return `          <form class="liste mitmachen" data-liste="${art}" data-sprache="${s.lang}" novalidate>
-            <h3>${esc(m.titel)}</h3>
+    return `          <form class="liste mitmachen" data-liste="${art}" data-sprache="${s.lang}" novalidate${art === 'gruender' ? ' hidden' : ''}>
+            <h3>${esc(m.titel)}</h3>${art === 'test' ? '\n            <p class="frei" hidden></p>' : ''}
             <ul>${m.punkte.map((pk) => `<li><span>✓ ${esc(pk)}</span></li>`).join('')}</ul>
             <label>${esc(st.mitmachen.email)}<input type="email" name="email" autocomplete="email" required></label>
             <label>${esc(st.mitmachen.vorname)}<input type="text" name="vorname" autocomplete="given-name" maxlength="40"></label>
